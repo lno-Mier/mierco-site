@@ -1,0 +1,67 @@
+@startuml components
+title Mierco personal website — component diagram
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor Visitor
+actor "Owner (Mansur)" as Owner
+
+package "Repository — build time (local PC)" {
+  component "Content JSON\nsrc/content/{kk,ru,en}.json" as Content
+  component "UI strings JSON\nsrc/i18n/{kk,ru,en}.json" as Strings
+  component "i18n helpers\nsrc/i18n/utils.ts" as Utils
+  component "Pages\nsrc/pages/[lang]/*.astro\nsrc/pages/index.astro, 404.astro" as Pages
+
+  package "Astro components" {
+    component BaseLayout
+    component Header
+    component Logo
+    component Nav
+    component LanguageSwitcher
+    component Footer
+    component ProjectCard
+    component SubjectList
+    component ContactForm
+  }
+
+  component "Astro build\n(npm run build → dist/)" as Build
+}
+
+Pages --> BaseLayout
+Pages --> Content
+Pages --> ProjectCard
+Pages --> SubjectList
+Pages --> ContactForm
+BaseLayout --> Header
+BaseLayout --> Footer
+Header --> Logo
+Header --> Nav
+Header --> LanguageSwitcher
+Nav --> Utils
+LanguageSwitcher --> Utils
+ContactForm --> Utils
+Utils --> Strings
+Pages --> Build
+
+node "InfinityFree hosting — runtime" {
+  folder "htdocs/" {
+    component ".htaccess\nHTTPS redirect, security headers, 404" as Htaccess
+    component "Static pages\n/kk/ /ru/ /en/ + 404" as Static
+    component "Assets\nCSS, JS, self-hosted fonts, images" as Assets
+    component "api/contact.php" as Api
+    component "api/config.php\n(not in Git)" as Config
+  }
+  database "MySQL\ncontact_messages" as DB
+}
+
+Build ..> Static : upload dist/ via File Manager or FTP
+Build ..> Assets
+Visitor --> Htaccess : HTTPS request
+Htaccess --> Static
+Static --> Assets
+ContactForm ..> Api : fetch() POST JSON
+Api --> Config : DB credentials
+Api --> DB : PDO prepared statements
+Owner --> Content : edits content
+Owner --> DB : reads messages (phpMyAdmin)
+@enduml

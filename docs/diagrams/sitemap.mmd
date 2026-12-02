@@ -1,0 +1,22 @@
+%% Sitemap of the Mierco personal website. {lang} is one of kk, ru, en.
+flowchart TD
+  R["/ — language chooser<br/>saved choice → browser language → en<br/>+ plain links to all 3 versions"]
+  R --> H
+
+  subgraph LANG["Same structure for /kk/, /ru/ and /en/"]
+    H["/{lang}/ — Home<br/>intro · KBTU program · now · future plans"]
+    E["/{lang}/education/<br/>KBTU · previous school · completed subjects"]
+    P["/{lang}/projects/<br/>Mierco Clips case study · other projects"]
+    A["/{lang}/activities/<br/>hobbies · achievements · extracurricular"]
+    C["/{lang}/contact/<br/>professional links · contact form · privacy statement"]
+    H --- E
+    H --- P
+    H --- A
+    H --- C
+  end
+
+  C -. "POST JSON" .-> API["/api/contact.php → MySQL"]
+  X["unknown URL"] --> N["404 page<br/>links to /kk/ /ru/ /en/"]
+
+  %% Header on every page: logo → Home, navigation to all 5 pages,
+  %% language switcher → the same page in another language.

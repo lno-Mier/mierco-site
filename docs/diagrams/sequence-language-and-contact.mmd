@@ -1,0 +1,41 @@
+%% Sequence diagram: switching language and sending the contact form.
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser (static page + form script)
+  participant W as Apache (InfinityFree)
+  participant P as contact.php
+  participant D as MySQL
+
+  V->>B: Open /en/projects/
+  B->>W: GET /en/projects/ (HTTPS)
+  W-->>B: 200 static HTML, lang="en"
+  V->>B: Click "ҚАЗ" in the language switcher
+  B->>B: Save "kk" in localStorage
+  B->>W: GET /kk/projects/
+  W-->>B: 200 static HTML, lang="kk"
+
+  V->>B: Fill in the contact form and press "Send"
+  B->>B: Client-side validation (required, email format, length)
+  alt invalid input
+    B-->>V: Translated error under each invalid field (aria-describedby, aria-live)
+  else valid input
+    B->>W: POST /api/contact.php (JSON)
+    W->>P: Run PHP
+    P->>P: Check method, Content-Type, body size, honeypot, time trap
+    P->>P: Server-side validation and normalisation
+    P->>D: SELECT COUNT(*) recent messages for ip_hash (rate limit)
+    alt invalid, spam or limit exceeded
+      P-->>B: 4xx {"ok": false, "error": "<code>"}
+      B-->>V: Translated error message
+    else accepted
+      P->>D: INSERT message (prepared statement)
+      P->>D: DELETE messages older than 90 days
+      P-->>B: 201 {"ok": true}
+      B-->>V: Translated success message
+    end
+    opt server or network failure
+      P-->>B: 500 {"ok": false, "error": "server"}
+      B-->>V: Translated failure message + alternative contact link
+    end
+  end

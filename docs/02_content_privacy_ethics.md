@@ -1,0 +1,97 @@
+# T2. Content, privacy and ethical review
+
+Version 1.0, 2026-12-02. The only source of personal facts is the owner questionnaire
+`content/about-me.md`. Nothing is published unless it is listed here with the classification **Public**.
+
+---
+
+## 1. Content inventory (three languages)
+
+Status values: `pending` (waiting for the owner's answer), `draft` (written, not reviewed), `reviewed`
+(checked by me), `final` (checked by me and by a second reader or tool).
+
+| ID | Page / section | Item | KK | RU | EN | Source | Owner |
+|---|---|---|---|---|---|---|---|
+| CI-01 | Home | Name, one-line introduction | pending | pending | pending | Questionnaire §1 | Mansur Murat |
+| CI-02 | Home | KBTU program summary | pending | pending | pending | Questionnaire §2 | Mansur Murat |
+| CI-03 | Home | "Now" (current focus) | pending | pending | pending | Questionnaire §6 | Mansur Murat |
+| CI-04 | Home | Future study and career plans | pending | pending | pending | Questionnaire §8 | Mansur Murat |
+| CI-05 | Education | KBTU: school/faculty, major, year | pending | pending | pending | Questionnaire §2 | Mansur Murat |
+| CI-06 | Education | Previous high school (name, city, years) | pending | pending | pending | Questionnaire §3 | Mansur Murat |
+| CI-07 | Education | Completed subjects + descriptions | pending | pending | pending | Questionnaire §4; descriptions written by me from the course syllabus | Mansur Murat |
+| CI-08 | Projects | *Mierco Clips* case study text | draft | draft | draft | Design sessions with Claude (2026-11-27 – 2026-12-01) | Mansur Murat |
+| CI-09 | Projects | *Mierco Clips* mockup images (5 screens) | n/a | n/a | n/a | Own design, made with Claude Design canvas | Mansur Murat |
+| CI-10 | Projects | Other projects | pending | pending | pending | Questionnaire §5 | Mansur Murat |
+| CI-11 | Activities | Hobbies and interests | pending | pending | pending | Questionnaire §6 | Mansur Murat |
+| CI-12 | Activities | Achievements | pending | pending | pending | Questionnaire §7 (text only, no certificate scans) | Mansur Murat |
+| CI-13 | Activities | Extracurricular activities | pending | pending | pending | Questionnaire §7 | Mansur Murat |
+| CI-14 | Contact | Professional links (GitHub, LinkedIn, Telegram) | n/a | n/a | n/a | Questionnaire §9 | Mansur Murat |
+| CI-15 | Contact | Privacy statement | draft | draft | draft | Written by me (this document §4) | Mansur Murat |
+| CI-16 | All | UI strings: navigation, buttons, labels, validation, metadata, 404 | draft | draft | draft | Written by me, checked with Gemini | Mansur Murat |
+| CI-17 | All | Logo "Mierco" (wordmark + sliced play icon) | n/a | n/a | n/a | Own design (Claude Design canvas, 2026-12-01) | Mansur Murat |
+| CI-18 | All | Profile photo (optional) | n/a | n/a | n/a | Questionnaire §10, only a photo of me taken by me or with the photographer's permission | Mansur Murat |
+| CI-19 | All | Fonts Nunito and Fredoka | n/a | n/a | n/a | Fontsource / Google Fonts | SIL Open Font License 1.1 |
+| CI-20 | All | Interface icons (inline SVG, Lucide style) | n/a | n/a | n/a | Lucide | ISC licence |
+
+> Third-party items (CI-19, CI-20) are also listed with their licences in `docs/03_design.md`, section
+> *Reuse and licences*.
+
+---
+
+## 2. Classification of personal details
+
+| Detail | Classification | Decision and reason |
+|---|---|---|
+| First and last name (Mansur Murat) | **Public** | Needed to identify the owner of the site |
+| Patronymic | Omitted | Not needed for a portfolio |
+| Nickname "Mierco" | **Public** | Personal brand |
+| Student ID | Omitted from content | Private identifier. It appears only in the hosting subdomain, because the course requires that naming |
+| University (KBTU), school/faculty, major, year of study | **Public** | Required by the brief |
+| Previous high school (name and city) | **Public** | Required by the brief; no class or teacher names |
+| Completed subjects | **Public** | Required by the brief, **without grades** |
+| Grades, GPA, transcripts, diplomas, certificate scans | Omitted | Forbidden by the brief ("Do not publish … grades or documents") |
+| Achievements | **Public (text)** | Described in words; no scans of documents |
+| Hobbies, interests, extracurricular activities | **Public** | Required by the brief; only what I am comfortable sharing |
+| City of residence | **Public** at city level (optional) | General location only |
+| Home address, date of birth, phone number, ID or passport numbers | Omitted | Private identifiers |
+| Personal email address | Private | Not displayed; visitors use the contact form |
+| GitHub, LinkedIn, Telegram username | **Public** | Professional contact channels chosen by me |
+| Photo of me | **Public** (optional) | Only my own photo |
+| Photos of or information about other people (classmates, team members, family) | Omitted | Only with written permission from that person, stored in `content/permissions/` |
+| Contact form submissions | Private | Stored in MySQL, never shown on the site, deleted after 90 days |
+
+---
+
+## 3. Privacy and ethical risk assessment
+
+| Risk | What could go wrong | Likelihood | Mitigation in this project |
+|---|---|---|---|
+| **Oversharing** | Publishing details that help identity theft or stalking (address, phone, ID, schedule, grades) | Medium | Classification table above; checklist before every deployment; no photos with geotags (EXIF removed); student ID only in the required subdomain |
+| **Copyright** | Using images, icons, fonts or texts without a licence; copying another student's site | Medium | Only own photos and own designs; fonts under OFL, icons under ISC with attribution; licences listed in the design doc; course descriptions written in my own words, not copied from syllabi |
+| **False claims** | AI tools inventing achievements, skills, dates or links; exaggerated statements | High | Facts only from the questionnaire; AGENTS.md forbids invented facts; `TODO:` markers checked before release; every claim reviewed by me; the *Mierco Clips* case is clearly labelled as a **concept / in development**, not a launched product |
+| **Bias in generated text** | AI translations or texts with stereotypes, overly promotional tone, gendered or culture-specific assumptions; Kazakh text in Russian word order | Medium | Neutral, factual tone; I review each language; Gemini checks for bias and unnatural phrasing; a Kazakh-speaking person reads the Kazakh version in the user test |
+| **Account security** | Takeover of GitHub, InfinityFree, email or AI-tool accounts; leaked database credentials | Medium | Unique passwords and 2FA on GitHub and email; DB credentials only in `config.php` (git-ignored, not readable from the web); no credentials in the report or submission; repository checked for secrets before each push |
+| **Contact form abuse** | Spam, injection, storing more data than necessary | Medium | Honeypot, time trap, rate limit, server-side validation, prepared statements; minimal fields; 90-day retention |
+
+---
+
+## 4. Contact method and privacy statement
+
+**Contact method.** Visitors contact me through the form on the Contact page or through my professional
+profiles (GitHub, LinkedIn, Telegram username). My phone number and personal email are not shown.
+
+**Privacy statement (English source text; translated into Kazakh and Russian on the site):**
+
+> This website does not use cookies, analytics or tracking. If you send a message through the contact form,
+> I receive your name, email address, message and the language of the page. I use them only to reply to you.
+> Messages are stored on my hosting provider's database (InfinityFree) and deleted after 90 days at the
+> latest. You can ask me to delete your message earlier by writing to me. Your language choice is saved
+> only in your own browser (localStorage).
+
+---
+
+## 5. Permissions log
+
+| Person | Information or photo | Permission given (date, how) | File |
+|---|---|---|---|
+| — | No information about other people is published in version 1.0 | — | — |

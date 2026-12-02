@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules/
+site/dist/
+site/.astro/
+
+# secrets (never commit real credentials)
+site/public/api/config.php
+.env
+.env.*
+!.env.example
+
+# test artefacts
+test-results/
+playwright-report/
+coverage/
+
+# archives and OS files
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini

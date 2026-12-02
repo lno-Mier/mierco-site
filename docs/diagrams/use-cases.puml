@@ -1,0 +1,33 @@
+@startuml use-cases
+title Mierco personal website — use cases
+left to right direction
+skinparam shadowing false
+
+actor Visitor
+actor "Teacher / TA" as Teacher
+actor "Owner (Mansur)" as Owner
+Teacher --|> Visitor
+
+rectangle "Personal website" {
+  usecase "UC-01 Read introduction and plans" as UC1
+  usecase "UC-02 View education and subjects" as UC2
+  usecase "UC-03 Browse projects" as UC3
+  usecase "UC-04 View activities and achievements" as UC4
+  usecase "UC-05 Switch language (kk / ru / en)" as UC5
+  usecase "UC-06 Send a message" as UC6
+  usecase "UC-07 Read privacy statement" as UC7
+  usecase "UC-08 Update content and redeploy" as UC8
+  usecase "UC-09 Read and delete messages" as UC9
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+UC6 ..> UC7 : <<include>>
+Owner --> UC8
+Owner --> UC9
+@enduml

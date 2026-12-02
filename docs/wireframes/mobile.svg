@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="960" viewBox="0 0 1370 960" font-family="Arial, Helvetica, sans-serif">
+  <title>Wireframes: mobile 390 px: Home, open menu, Contact with validation</title>
+  <rect width="1370" height="960" fill="#FFFFFF"/>
+  <text x="40" y="36" font-size="20" font-weight="700" fill="#111827">Wireframes — mobile (390 px)</text>
+  <text x="40" y="60" font-size="13" fill="#6B7280">Low fidelity. No horizontal scroll from 320 px (NFR-01). Navigation is behind a menu button below 768 px (AC-05).</text>
+
+  <!-- Frame labels -->
+  <text x="40" y="92" font-size="14" font-weight="700" fill="#111827">1. Home</text>
+  <text x="490" y="92" font-size="14" font-weight="700" fill="#111827">2. Menu open</text>
+  <text x="940" y="92" font-size="14" font-weight="700" fill="#111827">3. Contact: validation error</text>
+
+  <!-- ===== Frame 1: Home ===== -->
+  <rect x="40" y="104" width="390" height="800" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="40" y="104" width="390" height="60" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <rect x="60" y="120" width="110" height="28" rx="6" fill="#D1D5DB"/>
+  <text x="115" y="139" font-size="12" text-anchor="middle" fill="#374151">LOGO mierco</text>
+  <rect x="366" y="112" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <line x1="378" y1="126" x2="398" y2="126" stroke="#374151" stroke-width="2"/>
+  <line x1="378" y1="134" x2="398" y2="134" stroke="#374151" stroke-width="2"/>
+  <line x1="378" y1="142" x2="398" y2="142" stroke="#374151" stroke-width="2"/>
+  <rect x="60" y="188" width="220" height="14" rx="4" fill="#E5E7EB"/>
+  <text x="60" y="244" font-size="30" font-weight="700" fill="#111827">Mansur Murat</text>
+  <rect x="60" y="262" width="330" height="11" rx="4" fill="#E5E7EB"/>
+  <rect x="60" y="281" width="300" height="11" rx="4" fill="#E5E7EB"/>
+  <rect x="60" y="300" width="240" height="11" rx="4" fill="#E5E7EB"/>
+  <rect x="60" y="328" width="350" height="48" rx="12" fill="#374151"/>
+  <text x="235" y="358" font-size="14" text-anchor="middle" fill="#FFFFFF">Projects →</text>
+  <rect x="60" y="386" width="350" height="48" rx="12" fill="#FFFFFF" stroke="#374151"/>
+  <text x="235" y="416" font-size="14" text-anchor="middle" fill="#374151">Contact</text>
+  <rect x="60" y="452" width="350" height="190" rx="14" fill="#F3F4F6" stroke="#9CA3AF" stroke-dasharray="6 4"/>
+  <line x1="60" y1="452" x2="410" y2="642" stroke="#D1D5DB"/>
+  <line x1="410" y1="452" x2="60" y2="642" stroke="#D1D5DB"/>
+  <text x="235" y="552" font-size="12" text-anchor="middle" fill="#6B7280">Photo or Mierco mark</text>
+  <text x="60" y="682" font-size="20" font-weight="700" fill="#111827">Now</text>
+  <rect x="60" y="696" width="350" height="92" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="78" y="714" width="140" height="12" rx="4" fill="#D1D5DB"/>
+  <rect x="78" y="738" width="300" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="78" y="756" width="250" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="60" y="800" width="350" height="92" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="78" y="818" width="140" height="12" rx="4" fill="#D1D5DB"/>
+  <rect x="78" y="842" width="300" height="10" rx="4" fill="#E5E7EB"/>
+  <text x="40" y="928" font-size="12" fill="#1D4ED8">Menu button: aria-expanded + aria-controls; body text ≥ 16 px (AC-05)</text>
+
+  <!-- ===== Frame 2: Menu open ===== -->
+  <rect x="490" y="104" width="390" height="800" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="490" y="104" width="390" height="60" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <rect x="510" y="120" width="110" height="28" rx="6" fill="#D1D5DB"/>
+  <text x="565" y="139" font-size="12" text-anchor="middle" fill="#374151">LOGO mierco</text>
+  <rect x="816" y="112" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <line x1="828" y1="124" x2="848" y2="144" stroke="#374151" stroke-width="2"/>
+  <line x1="848" y1="124" x2="828" y2="144" stroke="#374151" stroke-width="2"/>
+  <rect x="490" y="164" width="390" height="440" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="514" y="204" font-size="16" font-weight="700" fill="#111827">Home</text>
+  <line x1="510" y1="220" x2="860" y2="220" stroke="#E5E7EB"/>
+  <text x="514" y="260" font-size="16" fill="#374151">Education</text>
+  <line x1="510" y1="276" x2="860" y2="276" stroke="#E5E7EB"/>
+  <text x="514" y="316" font-size="16" fill="#374151">Projects</text>
+  <line x1="510" y1="332" x2="860" y2="332" stroke="#E5E7EB"/>
+  <text x="514" y="372" font-size="16" fill="#374151">Activities</text>
+  <line x1="510" y1="388" x2="860" y2="388" stroke="#E5E7EB"/>
+  <text x="514" y="428" font-size="16" fill="#374151">Contact</text>
+  <line x1="510" y1="444" x2="860" y2="444" stroke="#E5E7EB"/>
+  <text x="514" y="484" font-size="12" fill="#6B7280">Language</text>
+  <rect x="510" y="498" width="108" height="48" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <text x="564" y="527" font-size="13" text-anchor="middle" fill="#374151">ҚАЗ</text>
+  <rect x="631" y="498" width="108" height="48" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <text x="685" y="527" font-size="13" text-anchor="middle" fill="#374151">РУС</text>
+  <rect x="752" y="498" width="108" height="48" rx="10" fill="#374151"/>
+  <text x="806" y="527" font-size="13" text-anchor="middle" fill="#FFFFFF">ENG</text>
+  <text x="514" y="636" font-size="12" fill="#6B7280">Page content below (dimmed, not focusable while menu is open)</text>
+  <text x="490" y="928" font-size="12" fill="#1D4ED8">Language switcher inside the menu: 1 tap after opening (AC-04); Esc closes the menu</text>
+
+  <!-- ===== Frame 3: Contact ===== -->
+  <rect x="940" y="104" width="390" height="800" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="940" y="104" width="390" height="60" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <rect x="960" y="120" width="110" height="28" rx="6" fill="#D1D5DB"/>
+  <text x="1015" y="139" font-size="12" text-anchor="middle" fill="#374151">LOGO mierco</text>
+  <rect x="1266" y="112" width="44" height="44" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <line x1="1278" y1="126" x2="1298" y2="126" stroke="#374151" stroke-width="2"/>
+  <line x1="1278" y1="134" x2="1298" y2="134" stroke="#374151" stroke-width="2"/>
+  <line x1="1278" y1="142" x2="1298" y2="142" stroke="#374151" stroke-width="2"/>
+  <text x="960" y="210" font-size="28" font-weight="700" fill="#111827">Contact</text>
+  <rect x="960" y="226" width="100" height="36" rx="18" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <text x="1010" y="249" font-size="12" text-anchor="middle" fill="#374151">GitHub</text>
+  <rect x="1070" y="226" width="100" height="36" rx="18" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <text x="1120" y="249" font-size="12" text-anchor="middle" fill="#374151">LinkedIn</text>
+  <rect x="1180" y="226" width="100" height="36" rx="18" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <text x="1230" y="249" font-size="12" text-anchor="middle" fill="#374151">Telegram</text>
+  <text x="960" y="296" font-size="13" font-weight="700" fill="#374151">Name</text>
+  <rect x="960" y="304" width="350" height="44" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <text x="960" y="374" font-size="13" font-weight="700" fill="#374151">Email</text>
+  <rect x="960" y="382" width="350" height="44" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+  <text x="972" y="409" font-size="13" fill="#6B7280">mansur@</text>
+  <text x="960" y="444" font-size="12" fill="#B91C1C">⚠ Enter a valid email address</text>
+  <text x="960" y="478" font-size="13" font-weight="700" fill="#374151">Message</text>
+  <rect x="960" y="486" width="350" height="120" rx="10" fill="#FFFFFF" stroke="#6B7280"/>
+  <rect x="960" y="622" width="350" height="48" rx="12" fill="#374151"/>
+  <text x="1135" y="652" font-size="14" text-anchor="middle" fill="#FFFFFF">Send</text>
+  <rect x="960" y="680" width="350" height="28" rx="6" fill="#F9FAFB" stroke="#9CA3AF" stroke-dasharray="4 3"/>
+  <text x="972" y="699" font-size="11" fill="#6B7280">Status region (aria-live): success or failure</text>
+  <text x="960" y="744" font-size="14" font-weight="700" fill="#111827">Privacy</text>
+  <rect x="960" y="756" width="350" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="960" y="774" width="330" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="960" y="792" width="280" height="10" rx="4" fill="#E5E7EB"/>
+  <text x="940" y="928" font-size="12" fill="#1D4ED8">Error text linked with aria-describedby; nothing is sent until valid (AC-07)</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1180" viewBox="0 0 1280 1180" font-family="Arial, Helvetica, sans-serif">
+  <title>Wireframe: Home page, desktop 1280 px</title>
+  <rect width="1280" height="1180" fill="#FFFFFF"/>
+  <text x="40" y="36" font-size="20" font-weight="700" fill="#111827">Wireframe — Home, desktop (1280 px)</text>
+  <text x="40" y="60" font-size="13" fill="#6B7280">Low fidelity. The same layout is generated for /kk/, /ru/ and /en/. Inner pages reuse the header, footer and section blocks.</text>
+
+  <rect x="40" y="80" width="1200" height="1060" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="40" y="80" width="1200" height="72" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <rect x="72" y="100" width="140" height="32" rx="6" fill="#D1D5DB"/>
+  <text x="142" y="121" font-size="13" text-anchor="middle" fill="#374151">LOGO  mierco</text>
+  <text x="500" y="121" font-size="14" font-weight="700" fill="#111827">Home</text>
+  <line x1="500" y1="128" x2="542" y2="128" stroke="#111827" stroke-width="2"/>
+  <text x="572" y="121" font-size="14" fill="#374151">Education</text>
+  <text x="666" y="121" font-size="14" fill="#374151">Projects</text>
+  <text x="750" y="121" font-size="14" fill="#374151">Activities</text>
+  <text x="840" y="121" font-size="14" fill="#374151">Contact</text>
+  <rect x="1040" y="100" width="52" height="32" rx="6" fill="#FFFFFF" stroke="#6B7280"/>
+  <text x="1066" y="121" font-size="12" text-anchor="middle" fill="#374151">ҚАЗ</text>
+  <rect x="1098" y="100" width="52" height="32" rx="6" fill="#FFFFFF" stroke="#6B7280"/>
+  <text x="1124" y="121" font-size="12" text-anchor="middle" fill="#374151">РУС</text>
+  <rect x="1156" y="100" width="52" height="32" rx="6" fill="#374151"/>
+  <text x="1182" y="121" font-size="12" text-anchor="middle" fill="#FFFFFF">ENG</text>
+  <text x="1208" y="172" font-size="12" text-anchor="end" fill="#1D4ED8">Language switcher opens the same page in another language (FR-02, AC-03)</text>
+  <text x="500" y="172" font-size="12" fill="#1D4ED8">Current page: aria-current="page" (AC-10)</text>
+  <text x="72" y="172" font-size="12" fill="#1D4ED8">First Tab stop: "Skip to content" (AC-09)</text>
+
+  <!-- Hero -->
+  <rect x="104" y="208" width="300" height="16" rx="4" fill="#E5E7EB"/>
+  <text x="112" y="221" font-size="11" fill="#6B7280">KBTU · program · year of study</text>
+  <text x="104" y="282" font-size="40" font-weight="700" fill="#111827">Mansur Murat</text>
+  <text x="104" y="318" font-size="16" fill="#6B7280">Mierco · one-line introduction</text>
+  <rect x="104" y="336" width="540" height="12" rx="4" fill="#E5E7EB"/>
+  <rect x="104" y="358" width="500" height="12" rx="4" fill="#E5E7EB"/>
+  <rect x="104" y="380" width="380" height="12" rx="4" fill="#E5E7EB"/>
+  <rect x="104" y="416" width="160" height="48" rx="12" fill="#374151"/>
+  <text x="184" y="446" font-size="14" text-anchor="middle" fill="#FFFFFF">Projects →</text>
+  <rect x="280" y="416" width="160" height="48" rx="12" fill="#FFFFFF" stroke="#374151"/>
+  <text x="360" y="446" font-size="14" text-anchor="middle" fill="#374151">Contact</text>
+  <rect x="760" y="200" width="400" height="290" rx="16" fill="#F3F4F6" stroke="#9CA3AF" stroke-dasharray="6 4"/>
+  <line x1="760" y1="200" x2="1160" y2="490" stroke="#D1D5DB"/>
+  <line x1="1160" y1="200" x2="760" y2="490" stroke="#D1D5DB"/>
+  <text x="960" y="350" font-size="13" text-anchor="middle" fill="#6B7280">Photo or Mierco mark (optional)</text>
+  <text x="104" y="500" font-size="12" fill="#1D4ED8">Name, KBTU program and link to Education visible without scrolling at 1280×800 (AC-01)</text>
+
+  <!-- Now -->
+  <text x="104" y="568" font-size="22" font-weight="700" fill="#111827">Now</text>
+  <rect x="104" y="590" width="344" height="150" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="124" y="612" width="160" height="14" rx="4" fill="#D1D5DB"/>
+  <rect x="124" y="640" width="300" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="124" y="658" width="270" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="488" y="590" width="344" height="150" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="508" y="612" width="160" height="14" rx="4" fill="#D1D5DB"/>
+  <rect x="508" y="640" width="300" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="508" y="658" width="250" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="872" y="590" width="344" height="150" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <rect x="892" y="612" width="160" height="14" rx="4" fill="#D1D5DB"/>
+  <rect x="892" y="640" width="300" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="892" y="658" width="280" height="10" rx="4" fill="#E5E7EB"/>
+  <text x="124" y="720" font-size="11" fill="#6B7280">Card: current focus (study, project, hobby)</text>
+
+  <!-- Future plans -->
+  <text x="104" y="808" font-size="22" font-weight="700" fill="#111827">Future plans</text>
+  <rect x="104" y="830" width="530" height="130" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="124" y="858" font-size="13" font-weight="700" fill="#374151">Study</text>
+  <rect x="124" y="874" width="470" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="124" y="892" width="420" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="686" y="830" width="530" height="130" rx="14" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="706" y="858" font-size="13" font-weight="700" fill="#374151">Career</text>
+  <rect x="706" y="874" width="470" height="10" rx="4" fill="#E5E7EB"/>
+  <rect x="706" y="892" width="380" height="10" rx="4" fill="#E5E7EB"/>
+
+  <!-- Footer -->
+  <rect x="40" y="1060" width="1200" height="80" fill="#F3F4F6" stroke="#9CA3AF"/>
+  <text x="72" y="1106" font-size="13" fill="#374151">© 2026 Mansur Murat (Mierco)  ·  Privacy statement  ·  GitHub  ·  LinkedIn  ·  Telegram</text>
+  <text x="1208" y="1106" font-size="12" text-anchor="end" fill="#1D4ED8">Same header and footer on every page (FR-11)</text>
+</svg>
