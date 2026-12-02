@@ -1,7 +1,7 @@
 # AGENTS.md — instructions for AI coding agents
 
 Read this file before you change anything in this repository. It applies to every AI tool used on the
-project: Claude Code, Bolt.new, ChatGPT, Gemini and others.
+project: Claude Code, ChatGPT, Gemini, Perplexity and others.
 
 ## 1. Scope
 
@@ -22,7 +22,7 @@ clip-cutting service, paid services.
 |---|---|
 | `site/` | Astro project (the website) |
 | `site/src/i18n/{kk,ru,en}.json` | UI strings: navigation, buttons, labels, validation messages, metadata |
-| `site/src/content/{kk,ru,en}.json` | Page content: bio, education, subjects, projects, activities, plans |
+| `site/src/data/{kk,ru,en}.json` | Page content: bio, education, subjects, projects, activities, plans |
 | `site/src/components/` | Reusable `.astro` components (Header, Logo, LanguageSwitcher, Footer, cards, form) |
 | `site/src/layouts/BaseLayout.astro` | `<html lang>`, metadata, hreflang alternates, skip link |
 | `site/src/pages/[lang]/...` | Routes generated for each language |

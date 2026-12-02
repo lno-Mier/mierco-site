@@ -8,7 +8,7 @@ The exact prompt and the complete response are evidence for `03_AI_Evidence.pdf`
 
 | # | Tool (browser) | Task | Phase | When | Input you give it | Output you save |
 |---|---|---|---|---|---|---|
-| 01 | **Bolt.new** (vibe-coding platform, free tokens) | Generate the **first usable version** of the site | Implementation (T4) | Iteration 1, now | `01_bolt_initial_build.md` (the text between the markers) | Bolt's full chat answer → `ai-evidence/01_bolt_initial_build.md`; the project → **Download** zip → unpack into `site/` |
+| 01 | **Claude Code** (vibe-coding platform; Bolt.new was planned but not used) | Generate the **first usable version** of the site | Implementation (T4) | **Done 2026-12-02** | `01_initial_build.md` (the text between the markers) | Commit `7754522` + `ai-evidence/E-04_claude_initial_build.md` |
 | 02 | **Perplexity** | Check InfinityFree limits with cited sources | Planning (T1/T8) | Iteration 1, now | `04_perplexity_infinityfree_check.md` | Full answer with links → `ai-evidence/02_perplexity_hosting.md` |
 | 03 | **Gemini** | Review the Kazakh and Russian translations and check the texts for bias | Testing/quality (T5) | Iteration 2, after the content is filled | `02_gemini_translation_review.md` + the three JSON files | Full answer → `ai-evidence/05_gemini_translation.md` |
 | 04 | **ChatGPT** | Independent agentic code review | Review (T7) | Iteration 2, after the form and `.htaccess` exist | `03_chatgpt_code_review.md` + repository zip | Full answer → `ai-evidence/07_chatgpt_review.md` |

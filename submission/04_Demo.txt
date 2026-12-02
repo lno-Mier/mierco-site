@@ -5,7 +5,7 @@ Public HTTPS URL:      https://24b031905.freedev.app   (confirm after registrati
 Repository:            <GitHub link>
 Final commit:          <commit hash>   (tag v1.0.0)
 Launch date:           2026-12-__
-Vibe coding platform:  Bolt.new (first version) + Claude Code (refinement)
+Vibe coding platform:  Claude Code, desktop app (model Claude Opus 5.5)
 
 Test credentials:      Not applicable: the website has no login.
 

@@ -59,7 +59,7 @@ deployment) refers back to the IDs defined here.
 | C3 | Deadline 2026-12-06 23:59:59; individual work; I must be able to explain every line |
 | C4 | Truthful content only; private identifiers, address, phone, grades and documents are never published |
 | C5 | UTF-8 and correct rendering of the Kazakh letters ә ғ қ ң ө ұ ү һ і |
-| C6 | Free tiers of AI tools only (Bolt.new free tokens) |
+| C6 | Free tiers of AI tools only; no paid subscriptions |
 
 ## 5. Risks
 
@@ -70,7 +70,7 @@ deployment) refers back to the IDs defined here.
 | R3 | AI invents facts or uses placeholders | High | High | Personal facts only from `content/about-me.md`; `TODO:` markers; grep for `TODO` before release |
 | R4 | Oversharing personal data | Medium | High | Data classification (T2); review before every deploy |
 | R5 | Not enough time | Medium | High | Two short iterations, MoSCoW backlog, Must items first |
-| R6 | Bolt.new free tokens run out | Medium | Low | One context-rich prompt; Claude Code continues locally |
+| R6 | AI tool limits (free tokens, rate limits) stop the work | Medium | Low | One context-rich prompt per task; all code lives in the local repository, so any tool can continue |
 | R7 | Broken paths on Apache (trailing slashes, 404) | Medium | Medium | `trailingSlash: 'always'`, directory build format, link check on `dist/` and on the deployed site |
 | R8 | Spam or abuse through the contact form | Medium | Medium | Honeypot, time trap, rate limit, server-side validation, prepared statements |
 
@@ -98,7 +98,7 @@ deployment) refers back to the IDs defined here.
 
 | ID | Category | Requirement and measure |
 |---|---|---|
-| NFR-01 | Responsiveness | No horizontal scrolling from 320 px to 1920 px width; checked at 375, 768 and 1280 px; navigation collapses into a menu button below 768 px |
+| NFR-01 | Responsiveness | No horizontal scrolling from 320 px to 1920 px width; checked at 375, 768 and 1280 px; navigation collapses into a menu button below 900 px |
 | NFR-02 | Usability | Any main page is reachable in ≤ 2 clicks from any other page; language switch in ≤ 1 click on desktop and ≤ 2 taps on mobile; consistent terminology across languages |
 | NFR-03 | Accessibility | Target WCAG 2.2 AA: semantic landmarks, one `h1` per page, skip link, visible focus, text contrast ≥ 4.5:1, keyboard-operable controls, `alt` text, correct `lang`; automated axe/Lighthouse scan shows 0 serious or critical issues; Lighthouse Accessibility ≥ 95 |
 | NFR-04 | Privacy | No third-party requests, trackers or cookies; fonts self-hosted; no private identifiers published; the form stores only name, email, message and language, kept ≤ 90 days |
@@ -208,13 +208,13 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-01 | Requirements baseline, risks, backlog | T1 | Must | M | 1 | Done |
 | B-02 | Content inventory, data classification, ethics assessment, questionnaire | T2, FR-03…07 | Must | M | 1 | Done (questionnaire waiting for answers) |
 | B-03 | Sitemap, wireframes, UML, architecture, design decisions | T3 | Must | M | 1 | Done |
-| B-04 | First version generated with Bolt.new from the requirements and design | T4 | Must | M | 1 | To do |
-| B-05 | Refactor the Bolt output: components, i18n JSON, tokens, remove unused code | NFR-07, AC-13 | Must | L | 1 | To do |
-| B-06 | Fill real content in three languages from the questionnaire | FR-01…07, T5 | Must | L | 1 | To do |
-| B-07 | Language switcher keeps the current page; root redirect; hreflang | FR-02, FR-12, AC-03, AC-04 | Must | M | 1 | To do |
-| B-08 | Responsive header with accessible mobile menu | FR-11, NFR-01, AC-05 | Must | M | 1 | To do |
+| B-04 | First version generated with an AI coding assistant (Claude Code) from the requirements and design | T4 | Must | M | 1 | Done (v0.1.0, commit `7754522`) |
+| B-05 | Review and refactor the first version: components, i18n JSON, tokens, remove unused code | NFR-07, AC-13 | Must | L | 1 | To do |
+| B-06 | Fill real content in three languages from the questionnaire | FR-01…07, T5 | Must | L | 1 | To do (waiting for answers) |
+| B-07 | Language switcher keeps the current page; root redirect; hreflang | FR-02, FR-12, AC-03, AC-04 | Must | M | 1 | Done (v0.1.0) |
+| B-08 | Responsive header with accessible mobile menu | FR-11, NFR-01, AC-05 | Must | M | 1 | Done (v0.1.0) |
 | B-09 | Deploy the prototype to InfinityFree (HTTPS) | T8, Checkpoint 3 | Must | M | 1 | To do |
-| B-10 | Contact form: client validation and translated messages | FR-08, AC-07 | Must | M | 2 | To do |
+| B-10 | Contact form: client validation and translated messages | FR-08, AC-07 | Must | M | 1 (moved from 2) | Done (v0.1.0) |
 | B-11 | `contact.php` + MySQL: server validation, honeypot, rate limit, retention | FR-08, FR-13, NFR-05, AC-08 | Must | L | 2 | To do |
 | B-12 | `.htaccess`: HTTPS redirect, security headers, 404 | NFR-05, FR-10, AC-12 | Must | S | 2 | To do |
 | B-13 | Accessibility pass (axe, keyboard walkthrough, contrast) | NFR-03, AC-09, AC-10 | Must | M | 2 | To do |
@@ -222,7 +222,7 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-15 | Execute ≥ 12 tests, traceability matrix, user test with another person | T6 | Must | L | 2 | To do |
 | B-16 | Agentic review (ChatGPT + Claude Code) and decision log | T7 | Must | M | 2 | To do |
 | B-17 | Performance pass (image sizes, font subsetting) | NFR-06 | Should | S | 2 | To do |
-| B-18 | Reveal animations with reduced-motion support | Brief "Enhancements" | Could | S | 2 | To do |
+| B-18 | Reveal animations with reduced-motion support | Brief "Enhancements" | Could | S | 1 (moved from 2) | Done (v0.1.0) |
 | B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | To do |
 | B-20 | Light theme toggle | — | Won't (this release) | M | — | Not planned |
 
@@ -251,3 +251,6 @@ requirement ID.
 | Version | Date | Change | Reason |
 |---|---|---|---|
 | 1.0 | 2026-12-02 | Initial baseline | — |
+| 1.1 | 2026-12-02 | The first version is generated with Claude Code instead of Bolt.new (B-04) | My decision: avoid free-token limits and keep the whole workflow in one repository with full history; Bolt.new is not used |
+| 1.1 | 2026-12-02 | NFR-01: the mobile menu breakpoint is 900 px instead of 768 px | Five navigation links plus the language switcher do not fit in one row between 768 and 900 px (found while checking v0.1.0) |
+| 1.1 | 2026-12-02 | B-10 (client validation) and B-18 (animations) moved to iteration 1 | They were delivered with the first version |

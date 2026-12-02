@@ -16,7 +16,7 @@ so prompts and responses are exact.
 | Field | Value |
 |---|---|
 | Date and time | 2026-12-.. hh:mm |
-| Tool | Bolt.new / ChatGPT / Gemini / Perplexity / Claude Code |
+| Tool | Claude Code / ChatGPT / Gemini / Perplexity |
 | Model (if visible) | |
 | Phase | planning / implementation / testing / debugging / refactoring / review |
 | Related IDs | FR-.., AC-.., TC-.. |

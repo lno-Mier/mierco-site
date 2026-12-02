@@ -1,7 +1,7 @@
 # Prompt 02: Gemini, translation and bias review (T5)
 
 **Where:** https://gemini.google.com. Use it **after** the real content is filled into
-`site/src/content/*.json` and `site/src/i18n/*.json`.
+`site/src/data/*.json` and `site/src/i18n/*.json`.
 **How:** paste the prompt, then paste the six JSON files where indicated (or attach them as files).
 
 **After:** save the exact prompt and the full answer into `ai-evidence/05_gemini_translation.md`. Check

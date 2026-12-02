@@ -19,7 +19,7 @@ Act as a senior software engineer doing an independent code review of a student'
 
 Context:
 - Repository attached as a zip. Start by reading `AGENTS.md`, `README.md`, `docs/01_requirements.md` (functional requirements FR-01…FR-13, non-functional NFR-01…NFR-10, acceptance criteria AC-01…AC-13) and `docs/03_design.md` (architecture, threat model).
-- Stack: Astro static site in `site/` (three languages kk/ru/en, content in `site/src/content/*.json`, UI strings in `site/src/i18n/*.json`), one PHP 8 endpoint `site/public/api/contact.php` writing to MySQL via PDO, Apache `.htaccess` in `site/public/.htaccess`. Hosting: InfinityFree free plan (no Node at runtime, no outgoing mail).
+- Stack: Astro static site in `site/` (three languages kk/ru/en, content in `site/src/data/*.json`, UI strings in `site/src/i18n/*.json`), one PHP 8 endpoint `site/public/api/contact.php` writing to MySQL via PDO, Apache `.htaccess` in `site/public/.htaccess`. Hosting: InfinityFree free plan (no Node at runtime, no outgoing mail).
 - `config.php` with real credentials is intentionally NOT included; `config.example.php` shows its shape.
 
 Review the code against:

@@ -66,24 +66,26 @@ The site is a **static site generated at build time**, plus **one small PHP endp
 
 | Component | Responsibility | Used by |
 |---|---|---|
-| `BaseLayout.astro` | `<html lang>`, `<head>` metadata (translated title and description), hreflang alternates, favicon, skip link, header, footer, `<main id="main">` | all pages |
-| `Header.astro` | Logo, primary navigation, language switcher, mobile menu button and panel | BaseLayout |
-| `Logo.astro` | Sliced "mierc▶" wordmark (two clip-path layers), link to the current language home | Header |
-| `Nav.astro` | Five navigation links, `aria-current="page"` on the current one | Header |
-| `LanguageSwitcher.astro` | Links to the same path in `kk`, `ru`, `en`; `hreflang`, `lang` and `aria-label` per link | Header |
-| `Footer.astro` | Copyright, professional links, link to the privacy statement | BaseLayout |
-| `Section.astro`, `Card.astro` | Shared layout blocks | pages |
-| `SubjectList.astro` | Completed subjects grouped by semester | Education |
-| `ProjectCard.astro` | Title, role, technologies, status, description, safe link, images | Projects |
-| `ContactForm.astro` + `contact-form.js` | Form markup, client validation, fetch to the API, translated messages, `aria-live` status | Contact |
-| `src/i18n/utils.ts` | `t(lang, key)`, `getLangFromUrl()`, `localizedPath(path, lang)`, list of languages | all components |
-| `public/api/contact.php` | Server validation, anti-spam, rate limit, insert, retention cleanup, JSON responses | ContactForm |
+| `layouts/BaseLayout.astro` | `<html lang>`, `<head>` metadata (translated title and description), canonical and hreflang alternates, favicon, skip link, header, footer, `<main id="main">` | the 15 language pages |
+| `layouts/MinimalLayout.astro` | Language-neutral shell (logo only) | root chooser `/`, 404 |
+| `components/Header.astro` | Logo, primary navigation with `aria-current="page"`, language switcher, mobile menu button and panel | BaseLayout |
+| `components/Logo.astro` | Sliced "mierc▶" wordmark (two copies in one grid cell, clip-path), link to the current language home | Header, chooser, 404 |
+| `components/LanguageSwitcher.astro` | Links to the same page in `kk`, `ru`, `en`; `hreflang`, `lang` and `aria-label` per link; `aria-current` on the active one | Header |
+| `components/Footer.astro` | Copyright, professional links, link to the privacy statement | BaseLayout |
+| `components/SubjectList.astro` | Completed subjects grouped by semester | Education |
+| `components/ProjectCard.astro` | Title, status, role, technologies, description, highlights, gallery, safe link | Projects |
+| `components/ContactForm.astro` (with its own `<script>`) | Form markup, client validation, fetch to the API, translated messages, `aria-live` status | Contact |
+| Shared CSS classes in `styles/global.css` | `.card`, `.grid`, `.section`, `.btn`, `.chip`, `.badge`, `dl.facts`: shared layout blocks | all pages |
+| `scripts/site.ts` | Mobile menu, saving the language choice, reveal-on-scroll | BaseLayout |
+| `i18n/utils.ts` | `ui(lang)`, `data(lang)`, `fill()`, `localizedPath(lang, page)`, `pageTitle()`, `getLangFromUrl()`, list of languages and pages | all components |
+| `scripts/check-i18n.mjs` (build-time check) | Same keys in all languages; `lang`, titles, one `h1`, hreflang in `dist/`; `TODO` check for release | `npm run check:i18n` |
+| `public/api/contact.php` | Server validation, anti-spam, rate limit, insert, retention cleanup, JSON responses (v0.1.0: placeholder returning 501) | ContactForm |
 
 ### 3.2 Navigation
 
 - The header is the same on every page: the logo leads to `/{lang}/`, there are five links, and the current
   page has `aria-current="page"`.
-- Below 768 px the links and the language switcher move into a disclosure panel opened by a menu button
+- Below 900 px the links and the language switcher move into a disclosure panel opened by a menu button
   (`aria-expanded`, `aria-controls`). Esc closes it and focus returns to the button.
 - Every main page is one click away from any other (NFR-02). The footer repeats the professional links and
   the privacy link.
@@ -102,14 +104,14 @@ The site is a **static site generated at build time**, plus **one small PHP endp
 4. **Root `/`**: a small inline script reads `localStorage.lang`, then `navigator.languages`
    (`kk` → `ru` → `en`), and calls `location.replace()`. Without JavaScript the page shows three plain
    links. Choosing a language in the switcher stores it in `localStorage` (no cookies).
-5. **All visible strings** come from `src/i18n/{lang}.json` (UI) and `src/content/{lang}.json` (content). A
+5. **All visible strings** come from `src/i18n/{lang}.json` (UI) and `src/data/{lang}.json` (content). A
    build-time check fails if a key is missing in any language (prevents half-translated pages).
 
 ### 3.4 Storage approach
 
 | Data | Where | Why |
 |---|---|---|
-| Page content and UI strings | JSON files in Git (`src/content`, `src/i18n`) | Version history, review through diffs, content kept apart from presentation (AC-13) |
+| Page content and UI strings | JSON files in Git (`src/data`, `src/i18n`) | Version history, review through diffs, content kept apart from presentation (AC-13) |
 | Images | `public/images/…`, optimised WebP with explicit width and height | Static, cacheable |
 | Language preference | Visitor's `localStorage` (`lang`) | No cookies, no personal data |
 | Contact messages | MySQL table `contact_messages` on InfinityFree | The only runtime data; deleted after 90 days |
@@ -185,7 +187,7 @@ the success path and the failure path. Use cases are in `docs/diagrams/use-cases
 | Astro | latest 5.x/6.x stable at build time | Static site generator (dev dependency; nothing shipped at runtime) | MIT | `site/package.json` |
 | @fontsource-variable/nunito | latest | Self-hosted text font | SIL OFL 1.1 | `site/package.json` |
 | @fontsource/fredoka | latest | Logo font (600 weight, Latin subset) | SIL OFL 1.1 | `site/package.json` |
-| Lucide icons (copied as inline SVG) | — | Menu, close, external-link, mail icons | ISC | `site/src/components/icons/` |
+| Menu and close icons | — | Own inline SVG (three lines / a cross), no icon library | — (own work) | `site/src/components/Header.astro` |
 | html-validate | latest | HTML validation (dev only) | MIT | `site/package.json` |
 | linkinator | latest | Link checking (dev only) | MIT | `site/package.json` |
 | Mierco logo and *Mierco Clips* mockups | — | Branding and the case study | © Mansur Murat | `brand/`, `site/public/images/mierco/` |

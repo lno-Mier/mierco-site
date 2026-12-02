@@ -31,9 +31,9 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 | CI-17 | All | Logo "Mierco" (wordmark + sliced play icon) | n/a | n/a | n/a | Own design (Claude Design canvas, 2026-12-01) | Mansur Murat |
 | CI-18 | All | Profile photo (optional) | n/a | n/a | n/a | Questionnaire §10, only a photo of me taken by me or with the photographer's permission | Mansur Murat |
 | CI-19 | All | Fonts Nunito and Fredoka | n/a | n/a | n/a | Fontsource / Google Fonts | SIL Open Font License 1.1 |
-| CI-20 | All | Interface icons (inline SVG, Lucide style) | n/a | n/a | n/a | Lucide | ISC licence |
+| CI-20 | All | Interface icons: menu and close (own simple inline SVG lines) | n/a | n/a | n/a | Written by me in `Header.astro` | Mansur Murat |
 
-> Third-party items (CI-19, CI-20) are also listed with their licences in `docs/03_design.md`, section
+> Third-party items (CI-19) are also listed with their licences in `docs/03_design.md`, section
 > *Reuse and licences*.
 
 ---
