@@ -2,16 +2,24 @@
 // Project card (FR-06, AC-06): title, status, role, technologies, description, safe external link, gallery.
 import { ui, type Lang } from '../i18n/utils';
 
+interface Image {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
 interface Project {
   id: string;
   title: string;
   status: string;
   role: string;
+  planned: boolean;
   tech: string[];
   description: string;
   highlights: string[];
   link: string | null;
-  gallery: { src: string; alt: string }[];
+  logo: Image | null;
+  gallery: Image[];
 }
 interface Props {
   project: Project;
@@ -32,11 +40,38 @@ const u = ui(lang);
   <dl class="facts">
     <dt>{u.projects.role}</dt>
     <dd>{project.role}</dd>
-    <dt>{u.projects.tech}</dt>
-    <dd>
-      <ul class="chips">{project.tech.map((t) => <li class="chip">{t}</li>)}</ul>
-    </dd>
+    {
+      project.tech.length > 0 && (
+        <>
+          <dt>{project.planned ? u.projects.techPlanned : u.projects.tech}</dt>
+          <dd>
+            <ul class="chips">
+              {project.tech.map((t) => (
+                <li class="chip">{t}</li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      )
+    }
   </dl>
+
+  {
+    project.logo && (
+      <>
+        <h3>{u.projects.logoTitle}</h3>
+        <img
+          class="project__logo"
+          src={project.logo.src}
+          alt={project.logo.alt}
+          width={project.logo.width}
+          height={project.logo.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </>
+    )
+  }
 
   {
     project.highlights.length > 0 && (
@@ -58,7 +93,7 @@ const u = ui(lang);
         <ul class="gallery">
           {project.gallery.map((img) => (
             <li>
-              <img src={img.src} alt={img.alt} width="390" height="844" loading="lazy" decoding="async" />
+              <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>
@@ -124,10 +159,20 @@ const u = ui(lang);
     background: var(--accent);
   }
 
+  .project__logo {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin-bottom: var(--space-3);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
   .gallery {
     display: grid;
     gap: 12px;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    align-items: start;
     margin-bottom: var(--space-2);
   }
 

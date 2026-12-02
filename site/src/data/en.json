@@ -2,40 +2,59 @@
   "person": {
     "name": "Mansur Murat",
     "nickname": "Mierco",
-    "intro": "TODO: one-line introduction (who I am and what I focus on)",
-    "program": "TODO: KBTU program and year of study"
+    "intro": "Programmer and KBTU student from Almaty. I am also a city guide, a photographer and a freelancer.",
+    "program": "KBTU · School of Information Technology and Engineering · 3rd year",
+    "skills": ["JavaScript", "Java", "C++", "React", "Python"]
   },
   "home": {
     "now": [
-      { "title": "TODO: current focus 1", "text": "TODO: one or two sentences" },
-      { "title": "TODO: current focus 2", "text": "TODO: one or two sentences" },
-      { "title": "TODO: current focus 3", "text": "TODO: one or two sentences" }
+      { "title": "Learning Unreal Engine", "text": "This semester I finally study game development in Unreal Engine — what I have wanted to do since 5th grade." },
+      { "title": "Freelance web projects", "text": "I build websites for clients. My latest order is luxhanters, a luxury auction website delivered turnkey." },
+      { "title": "Mierco Clips", "text": "I am designing the concept of an AI tool that cuts long videos into short clips automatically." }
     ],
     "plans": {
-      "study": "TODO: study plans",
-      "career": "TODO: career plans"
+      "study": "Finish my studies at KBTU and continue with a master's degree.",
+      "career": "Start my own business. The direction I want to grow in is game development."
     }
   },
   "education": {
     "kbtu": {
       "university": "Kazakh-British Technical University (KBTU), Almaty",
-      "faculty": "TODO: school / faculty",
-      "major": "TODO: major (educational program)",
-      "year": "TODO: year of study",
-      "about": "TODO: what interests me most in my major"
+      "faculty": "School of Information Technology and Engineering",
+      "major": "TODO: educational program (major)",
+      "year": "3rd year (admitted in 2024)",
+      "about": "What I value most in my major is the chance to grow towards game development (GameDev)."
     },
     "highSchool": {
-      "name": "TODO: previous high school",
-      "city": "TODO: city",
-      "years": "TODO: years",
-      "profile": "TODO: profile (if any)"
+      "name": "Specialized Lyceum No. 178",
+      "city": "Almaty",
+      "years": "Graduated in 2024",
+      "profile": "Informatics and mathematics"
     },
     "subjects": [
       {
-        "semester": "TODO: semester",
+        "semester": "Semester 1",
         "items": [
-          { "name": "TODO: subject", "text": "TODO: what I learned or built" },
-          { "name": "TODO: subject", "text": "TODO: what I learned or built" }
+          { "name": "Linear Algebra", "text": "Matrices, vectors and systems of linear equations. This course taught me that studies must never be neglected." }
+        ]
+      },
+      {
+        "semester": "Semester 3",
+        "items": [
+          { "name": "Statistics", "text": "I learned to calculate statistical measures from data." }
+        ]
+      },
+      {
+        "semester": "Semester 4",
+        "items": [
+          { "name": "Object-Oriented Programming (Java)", "text": "Writing programs in Java helped me understand programming much more deeply." },
+          { "name": "3D Modeling", "text": "We learned to create 3D models and made real pieces of work." }
+        ]
+      },
+      {
+        "semester": "Semester 5 (current)",
+        "items": [
+          { "name": "Unreal Engine (Game Development)", "text": "Finally studying what I have wanted since 5th grade: making games in Unreal Engine." }
         ]
       }
     ]
@@ -43,55 +62,86 @@
   "projects": [
     {
       "id": "mierco-clips",
-      "title": "Mierco Clips — short-video cutter (concept)",
-      "status": "Concept / design",
-      "role": "Idea, product design, architecture",
-      "tech": ["yt-dlp", "ffmpeg", "Whisper", "LLM", "Python", "aiogram", "Telegram Mini Apps"],
-      "description": "A Telegram bot and mini app concept that turns long YouTube or Twitch videos into vertical clips for TikTok, Reels and Shorts. It finds the best moments with speech recognition and an LLM, then crops to 9:16 and adds subtitles.",
+      "title": "Mierco Clips — AI clip cutter (concept)",
+      "status": "Idea / concept — development not started",
+      "role": "Idea, product design",
+      "planned": true,
+      "tech": ["yt-dlp", "ffmpeg", "Whisper", "LLM", "Python", "Telegram Mini Apps"],
+      "description": "My new project for people who make short clips from long videos. The idea is to cut clips automatically with built-in AI: it finds the best moments in a YouTube video or a stream, crops them to 9:16 and adds subtitles. For now it is an idea and a concept: the logo and the interface screens below are designed, but development has not started yet.",
       "highlights": [
-        "Downloads only the needed fragment of a video or stream with yt-dlp.",
-        "Transcribes speech with Whisper and asks an LLM to pick self-contained 30–60 second moments.",
-        "Renders 9:16 clips with ffmpeg: blurred background, face crop or split screen, with burned-in subtitles.",
-        "One backend serves both the Telegram bot and the mini app; finished clips are sent back to the chat."
+        "Download only the needed fragment of a video or stream with yt-dlp.",
+        "Transcribe speech with Whisper and let a language model pick self-contained 30–60 second moments.",
+        "Render 9:16 clips with ffmpeg — blurred background, face crop or split screen — with burned-in subtitles.",
+        "Serve both a Telegram bot and a mini app from one backend and send finished clips back to the chat."
       ],
       "link": null,
+      "logo": { "src": "/images/mierco/00-logo.webp", "alt": "Mierco logo: the word mierco is cut diagonally and the letter o is a play button", "width": 960, "height": 270 },
       "gallery": [
-        { "src": "/images/mierco/01-home.svg", "alt": "Home screen: paste a video link and choose automatic or manual mode" },
-        { "src": "/images/mierco/02-processing.svg", "alt": "Processing screen: progress of download, transcription and moment search" },
-        { "src": "/images/mierco/03-moments.svg", "alt": "Found moments: a list of clips with scores and checkboxes" },
-        { "src": "/images/mierco/04-editor.svg", "alt": "Clip editor: vertical preview, timeline with trim handles, templates and subtitles" },
-        { "src": "/images/mierco/05-result.svg", "alt": "Result: finished clips, a caption with hashtags and a download button" }
+        { "src": "/images/mierco/01-home.webp", "alt": "Home screen: paste a video link and choose automatic or manual mode", "width": 780, "height": 2080 },
+        { "src": "/images/mierco/02-processing.webp", "alt": "Processing screen: progress of download, transcription and moment search", "width": 780, "height": 1688 },
+        { "src": "/images/mierco/03-moments.webp", "alt": "Found moments: a list of clips with scores and checkboxes", "width": 780, "height": 1688 },
+        { "src": "/images/mierco/04-editor.webp", "alt": "Clip editor: vertical preview, timeline with trim handles, templates and subtitles", "width": 780, "height": 1688 },
+        { "src": "/images/mierco/05-result.webp", "alt": "Result: finished clips, a caption with hashtags and a download button", "width": 780, "height": 1688 }
       ]
     },
     {
-      "id": "todo-project",
-      "title": "TODO: another project",
-      "status": "TODO: status",
-      "role": "TODO: my role",
-      "tech": ["TODO"],
-      "description": "TODO: one or two sentences",
+      "id": "luxhanters",
+      "title": "luxhanters — luxury auction website",
+      "status": "Delivered to the client",
+      "role": "Freelance developer (turnkey website)",
+      "planned": false,
+      "tech": [],
+      "description": "A recent freelance order: a website for selling luxury items in an auction format, built turnkey for the client.",
       "highlights": [],
       "link": null,
+      "logo": null,
+      "gallery": []
+    },
+    {
+      "id": "bring-trip-home",
+      "title": "Bring Trip Home (concept)",
+      "status": "Concept — not developed further",
+      "role": "Idea",
+      "planned": true,
+      "tech": ["VR", "Google Cardboard"],
+      "description": "An idea connected with one of my previous jobs: letting tourists literally take their trip home with VR and Google Cardboard. I have not developed it to the end yet.",
+      "highlights": [],
+      "link": null,
+      "logo": null,
+      "gallery": []
+    },
+    {
+      "id": "consulting-website",
+      "title": "Website for a consulting company",
+      "status": "Made in 9th grade",
+      "role": "Developer",
+      "planned": false,
+      "tech": [],
+      "description": "One of my first web projects, made in 9th grade, back when AI tools were not yet widely developed.",
+      "highlights": [],
+      "link": null,
+      "logo": null,
       "gallery": []
     }
   ],
   "activities": {
     "hobbies": [
-      { "title": "TODO: hobby", "text": "TODO: one sentence" },
-      { "title": "TODO: hobby", "text": "TODO: one sentence" }
+      { "title": "Game development", "text": "My dream since 5th grade; now I study Unreal Engine." },
+      { "title": "Photography", "text": "One of the things I do besides programming." },
+      { "title": "Tours of Almaty", "text": "As a city guide, I show Almaty to visitors." }
     ],
     "achievements": [
-      { "title": "TODO: achievement", "text": "TODO: what, when (text only, no documents)" }
+      { "title": "Robotics tournaments", "text": "Took part in robotics tournaments in 6th grade." }
     ],
     "extracurricular": [
-      { "title": "TODO: activity", "text": "TODO: club, volunteering, events" }
+      { "title": "School events", "text": "Took part in various school events, though I never liked spreading myself across too many at once." },
+      { "title": "Freelance", "text": "Building websites for clients alongside my studies." }
     ]
   },
   "contact": {
     "links": [
-      { "label": "GitHub", "handle": "TODO: GitHub username", "url": "#" },
-      { "label": "LinkedIn", "handle": "TODO: LinkedIn profile", "url": "#" },
-      { "label": "Telegram", "handle": "TODO: @username", "url": "#" }
+      { "label": "GitHub", "handle": "lno-Mier", "url": "https://github.com/lno-Mier" },
+      { "label": "Telegram", "handle": "@mierco", "url": "https://t.me/mierco" }
     ],
     "privacy": "This website does not use cookies, analytics or tracking. If you send a message through the contact form, I receive your name, email address, message and the language of the page. To limit spam, the server also stores a one-way hash of your IP address, not the address itself. I use this data only to reply to you. Messages are stored on my hosting provider's database (InfinityFree) and deleted after 90 days at the latest. You can ask me to delete your message earlier. Your language choice is saved only in your own browser."
   }

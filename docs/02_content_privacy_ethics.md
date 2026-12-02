@@ -12,20 +12,20 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 
 | ID | Page / section | Item | KK | RU | EN | Source | Owner |
 |---|---|---|---|---|---|---|---|
-| CI-01 | Home | Name, one-line introduction | pending | pending | pending | Questionnaire §1 | Mansur Murat |
-| CI-02 | Home | KBTU program summary | pending | pending | pending | Questionnaire §2 | Mansur Murat |
-| CI-03 | Home | "Now" (current focus) | pending | pending | pending | Questionnaire §6 | Mansur Murat |
-| CI-04 | Home | Future study and career plans | pending | pending | pending | Questionnaire §8 | Mansur Murat |
-| CI-05 | Education | KBTU: school/faculty, major, year | pending | pending | pending | Questionnaire §2 | Mansur Murat |
-| CI-06 | Education | Previous high school (name, city, years) | pending | pending | pending | Questionnaire §3 | Mansur Murat |
-| CI-07 | Education | Completed subjects + descriptions | pending | pending | pending | Questionnaire §4; descriptions written by me from the course syllabus | Mansur Murat |
-| CI-08 | Projects | *Mierco Clips* case study text | draft | draft | draft | Design sessions with Claude (2026-11-27 – 2026-12-01) | Mansur Murat |
-| CI-09 | Projects | *Mierco Clips* mockup images (5 screens) | n/a | n/a | n/a | Own design, made with Claude Design canvas | Mansur Murat |
-| CI-10 | Projects | Other projects | pending | pending | pending | Questionnaire §5 | Mansur Murat |
-| CI-11 | Activities | Hobbies and interests | pending | pending | pending | Questionnaire §6 | Mansur Murat |
-| CI-12 | Activities | Achievements | pending | pending | pending | Questionnaire §7 (text only, no certificate scans) | Mansur Murat |
-| CI-13 | Activities | Extracurricular activities | pending | pending | pending | Questionnaire §7 | Mansur Murat |
-| CI-14 | Contact | Professional links (GitHub, LinkedIn, Telegram) | n/a | n/a | n/a | Questionnaire §9 | Mansur Murat |
+| CI-01 | Home | Name, one-line introduction, skills | draft | draft | draft | Questionnaire §1 (2026-12-02) | Mansur Murat |
+| CI-02 | Home | KBTU program line (school, year) | draft | draft | draft | Questionnaire §2 | Mansur Murat |
+| CI-03 | Home | "Now" (current focus): Unreal Engine, freelance, Mierco Clips | draft | draft | draft | Questionnaire §4, §5, §6 (combined, no new facts) | Mansur Murat |
+| CI-04 | Home | Future study and career plans | draft | draft | draft | Questionnaire §8 | Mansur Murat |
+| CI-05 | Education | KBTU: school, **major**, year | draft (major **pending**) | draft (major **pending**) | draft (major **pending**) | Questionnaire §2: the major was not given yet | Mansur Murat |
+| CI-06 | Education | Previous high school: Specialized Lyceum No. 178, Almaty, 2024, informatics and mathematics | draft | draft | draft | Questionnaire §3 | Mansur Murat |
+| CI-07 | Education | 5 subjects (semesters 1, 3, 4, 4, 5) + descriptions | draft | draft | draft | Questionnaire §4; one general course sentence added for Linear Algebra | Mansur Murat |
+| CI-08 | Projects | *Mierco Clips* case study text (status: idea and concept, development not started) | draft | draft | draft | Questionnaire §5 + design sessions with Claude (2026-11-27 – 2026-12-01) | Mansur Murat |
+| CI-09 | Projects | *Mierco Clips* logo and 5 interface screens (WebP) | n/a | n/a | n/a | Own design made on the Claude Design canvas; rendered to images locally on 2026-12-02 | Mansur Murat |
+| CI-10 | Projects | luxhanters (freelance, delivered), Bring Trip Home (concept), consulting company website (9th grade) | draft | draft | draft | Questionnaire §5 | Mansur Murat |
+| CI-11 | Activities | Hobbies: game development, photography, tours of Almaty | draft | draft | draft | Questionnaire §1, §6 | Mansur Murat |
+| CI-12 | Activities | Achievements: robotics tournaments in 6th grade | draft | draft | draft | Questionnaire §7 (text only, no certificate scans) | Mansur Murat |
+| CI-13 | Activities | Extracurricular: school events, freelance | draft | draft | draft | Questionnaire §7, §1 | Mansur Murat |
+| CI-14 | Contact | Professional links: GitHub (lno-Mier), Telegram (@mierco); no LinkedIn | n/a | n/a | n/a | Questionnaire §9 | Mansur Murat |
 | CI-15 | Contact | Privacy statement | draft | draft | draft | Written by me (this document §4) | Mansur Murat |
 | CI-16 | All | UI strings: navigation, buttons, labels, validation, metadata, 404 | draft | draft | draft | Written by me, checked with Gemini | Mansur Murat |
 | CI-17 | All | Logo "Mierco" (wordmark + sliced play icon) | n/a | n/a | n/a | Own design (Claude Design canvas, 2026-12-01) | Mansur Murat |
@@ -54,8 +54,10 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 | Hobbies, interests, extracurricular activities | **Public** | Required by the brief; only what I am comfortable sharing |
 | City of residence | **Public** at city level (optional) | General location only |
 | Home address, date of birth, phone number, ID or passport numbers | Omitted | Private identifiers |
-| Personal email address | Private | Not displayed; visitors use the contact form |
-| GitHub, LinkedIn, Telegram username | **Public** | Professional contact channels chosen by me |
+| Personal email address | Private | Given in the questionnaire, but not displayed and not written to the public repository; visitors use the contact form or Telegram |
+| GitHub and Telegram username | **Public** | Professional contact channels chosen by me (no LinkedIn) |
+| Client project name (luxhanters) | **Public** | My own freelance work; only the project name and type are published, no client data or private links |
+| Private study details | Omitted (owner to decide) | Close to grade information, so the site states only the lesson learned ("studies must never be neglected") |
 | Photo of me | **Public** (optional) | Only my own photo |
 | Photos of or information about other people (classmates, team members, family) | Omitted | Only with written permission from that person, stored in `content/permissions/` |
 | Contact form submissions | Private | Name, email, message and page language stored in MySQL with a salted hash of the IP address (rate limit only, the IP itself is not stored); never shown on the site; deleted after 90 days |

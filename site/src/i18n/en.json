@@ -51,7 +51,8 @@
     "plansStudy": "Study",
     "plansCareer": "Career",
     "featuredTitle": "Featured project",
-    "featuredLink": "See the case study"
+    "featuredLink": "See the case study",
+    "skillsTitle": "Skills"
   },
   "education": {
     "kbtuTitle": "Studies at KBTU",
@@ -64,16 +65,18 @@
     "years": "Years",
     "profile": "Profile",
     "subjectsTitle": "Completed subjects",
-    "subjectsIntro": "Selected subjects I have completed and what I learned in them. Grades are not published."
+    "subjectsIntro": "Selected subjects I have completed, plus the one I am taking now, and what I learned in them. Grades are not published."
   },
   "projects": {
     "intro": "Things I have built or designed. Links are shown only where they are safe to publish.",
     "role": "My role",
     "tech": "Technologies",
     "status": "Status",
-    "highlights": "How it works",
+    "highlights": "How it will work",
     "gallery": "Interface design",
-    "link": "Open project"
+    "link": "Open project",
+    "techPlanned": "Planned technologies",
+    "logoTitle": "Logo"
   },
   "activities": {
     "intro": "What I do outside lectures.",

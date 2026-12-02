@@ -19,6 +19,10 @@ const featured = d.projects[0];
       <p class="eyebrow">{d.person.nickname} · {d.person.program}</p>
       <h1>{d.person.name}</h1>
       <p class="lead">{d.person.intro}</p>
+      <h2 class="visually-hidden" id="skills-title">{u.home.skillsTitle}</h2>
+      <ul class="chips skills" aria-labelledby="skills-title">
+        {d.person.skills.map((s) => <li class="chip">{s}</li>)}
+      </ul>
       <div class="actions">
         <a class="btn btn-primary" href={localizedPath(lang, 'projects')}>{u.home.ctaProjects}</a>
         <a class="btn btn-secondary" href={localizedPath(lang, 'contact')}>{u.home.ctaContact}</a>
@@ -50,7 +54,18 @@ const featured = d.projects[0];
         <p class="muted">{featured.description}</p>
         <a class="btn btn-secondary" href={`${localizedPath(lang, 'projects')}#${featured.id}`}>{u.home.featuredLink}</a>
       </div>
-      <img src={featured.gallery[0]?.src} alt={featured.gallery[0]?.alt} width="390" height="844" loading="lazy" decoding="async" />
+      {
+        featured.gallery[0] && (
+          <img
+            src={featured.gallery[0].src}
+            alt={featured.gallery[0].alt}
+            width={featured.gallery[0].width}
+            height={featured.gallery[0].height}
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      }
     </article>
   </section>
 
@@ -80,6 +95,10 @@ const featured = d.projects[0];
 
   .hero h1 {
     margin-bottom: var(--space-2);
+  }
+
+  .skills {
+    margin-bottom: var(--space-3);
   }
 
   .hero__mark {

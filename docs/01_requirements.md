@@ -210,7 +210,7 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-03 | Sitemap, wireframes, UML, architecture, design decisions | T3 | Must | M | 1 | Done |
 | B-04 | First version generated with an AI coding assistant (Claude Code) from the requirements and design | T4 | Must | M | 1 | Done (v0.1.0, commit `7754522`) |
 | B-05 | Review and refactor the first version: components, i18n JSON, tokens, remove unused code | NFR-07, AC-13 | Must | L | 1 | To do |
-| B-06 | Fill real content in three languages from the questionnaire | FR-01…07, T5 | Must | L | 1 | To do (waiting for answers) |
+| B-06 | Fill real content in three languages from the questionnaire | FR-01…07, T5 | Must | L | 1 | Done except the KBTU major (asked on 2026-12-02) |
 | B-07 | Language switcher keeps the current page; root redirect; hreflang | FR-02, FR-12, AC-03, AC-04 | Must | M | 1 | Done (v0.1.0) |
 | B-08 | Responsive header with accessible mobile menu | FR-11, NFR-01, AC-05 | Must | M | 1 | Done (v0.1.0) |
 | B-09 | Deploy the prototype to InfinityFree (HTTPS) | T8, Checkpoint 3 | Must | M | 1 | To do |
