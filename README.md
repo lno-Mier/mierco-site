@@ -43,8 +43,10 @@ vertical shorts.
 - **Astro**, static output: pages are generated at build time for `/kk/`, `/ru/` and `/en/`.
 - **Plain CSS** with design tokens, plus a small amount of vanilla JavaScript.
 - **Self-hosted fonts:** Nunito for text, Fredoka for the logo only. No CDNs, analytics or trackers.
-- **PHP 8 endpoint** `site/public/api/contact.php` with **MySQL** for the contact form. This is the only
-  server-side code.
+- **PHP 8 endpoint** `site/public/api/contact.php` with **MySQL** for the contact form (validation, honeypot,
+  time check, rate limit, 90-day retention). This is the only server-side code. Configuration template and
+  table: `site/server/`.
+- **Apache `.htaccess`**: HTTPS redirect, strict Content-Security-Policy and other security headers, custom 404.
 - **Content kept apart from presentation:** `site/src/i18n/*.json` holds UI strings and
   `site/src/data/*.json` holds page content.
 

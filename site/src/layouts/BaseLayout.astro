@@ -49,8 +49,6 @@ const canonical = new URL(`/${lang}/${slug}`, site).href;
       <slot />
     </main>
     <Footer lang={lang} />
-    <script>
-      import '../scripts/site.ts';
-    </script>
+    <script is:inline src="/js/site.js" defer></script>
   </body>
 </html>

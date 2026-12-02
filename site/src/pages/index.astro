@@ -26,29 +26,8 @@ const name = data('en').person.name;
       }
     </ul>
   </div>
+  <script is:inline src="/js/lang-redirect.js"></script>
 </MinimalLayout>
-
-<script>
-  const supported = ['kk', 'ru', 'en'];
-  let chosen: string | null = null;
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved && supported.includes(saved)) chosen = saved;
-  } catch {
-    /* storage blocked */
-  }
-  if (!chosen) {
-    for (const tag of navigator.languages ?? [navigator.language]) {
-      const base = (tag || '').toLowerCase().split('-')[0];
-      const mapped = base === 'kz' ? 'kk' : base;
-      if (supported.includes(mapped)) {
-        chosen = mapped;
-        break;
-      }
-    }
-  }
-  window.location.replace(`/${chosen ?? 'en'}/`);
-</script>
 
 <style>
   .chooser {

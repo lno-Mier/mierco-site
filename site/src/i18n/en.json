@@ -1,5 +1,8 @@
 {
-  "lang": { "name": "English", "short": "ENG" },
+  "lang": {
+    "name": "English",
+    "short": "ENG"
+  },
   "skip": "Skip to content",
   "nav": {
     "label": "Main navigation",
@@ -12,15 +15,34 @@
     "menuClose": "Close menu",
     "languages": "Language"
   },
-  "logo": { "home": "Mierco — home page" },
-  "pages": {
-    "home": { "title": "{name} — Mierco", "description": "{name} (Mierco), a KBTU student: education, projects, interests and plans." },
-    "education": { "title": "Education", "description": "My studies at KBTU, my previous school and the subjects I have completed." },
-    "projects": { "title": "Projects", "description": "My projects, including Mierco Clips: a concept for cutting long videos into vertical shorts." },
-    "activities": { "title": "Activities", "description": "Hobbies, achievements and extracurricular activities." },
-    "contact": { "title": "Contact", "description": "How to contact me and how messages sent through this website are handled." }
+  "logo": {
+    "home": "Mierco — home page"
   },
-  "common": { "newTab": "(opens in a new tab)" },
+  "pages": {
+    "home": {
+      "title": "{name} — Mierco",
+      "description": "{name} (Mierco), a KBTU student: education, projects, interests and plans."
+    },
+    "education": {
+      "title": "Education",
+      "description": "My studies at KBTU, my previous school and the subjects I have completed."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "My projects, including Mierco Clips: a concept for cutting long videos into vertical shorts."
+    },
+    "activities": {
+      "title": "Activities",
+      "description": "Hobbies, achievements and extracurricular activities."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to contact me and how messages sent through this website are handled."
+    }
+  },
+  "common": {
+    "newTab": "(opens in a new tab)"
+  },
   "home": {
     "ctaProjects": "View projects",
     "ctaContact": "Contact me",
@@ -72,6 +94,7 @@
     "sending": "Sending…",
     "privacyTitle": "Privacy",
     "alternative": "You can also write to me on Telegram:",
+    "back": "Back to the contact page",
     "errors": {
       "summary": "Please correct the highlighted fields.",
       "nameRequired": "Please enter your name.",
@@ -91,11 +114,16 @@
       "network": "Could not reach the server. Check your connection and try again."
     }
   },
-  "footer": { "rights": "© {year} {name} (Mierco)", "privacy": "Privacy" },
+  "footer": {
+    "rights": "© {year} {name} (Mierco)",
+    "privacy": "Privacy"
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page does not exist or has moved.",
     "home": "Go to the home page"
   },
-  "chooser": { "choose": "Choose a language" }
+  "chooser": {
+    "choose": "Choose a language"
+  }
 }

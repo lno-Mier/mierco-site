@@ -101,7 +101,7 @@ deployment) refers back to the IDs defined here.
 | NFR-01 | Responsiveness | No horizontal scrolling from 320 px to 1920 px width; checked at 375, 768 and 1280 px; navigation collapses into a menu button below 900 px |
 | NFR-02 | Usability | Any main page is reachable in ≤ 2 clicks from any other page; language switch in ≤ 1 click on desktop and ≤ 2 taps on mobile; consistent terminology across languages |
 | NFR-03 | Accessibility | Target WCAG 2.2 AA: semantic landmarks, one `h1` per page, skip link, visible focus, text contrast ≥ 4.5:1, keyboard-operable controls, `alt` text, correct `lang`; automated axe/Lighthouse scan shows 0 serious or critical issues; Lighthouse Accessibility ≥ 95 |
-| NFR-04 | Privacy | No third-party requests, trackers or cookies; fonts self-hosted; no private identifiers published; the form stores only name, email, message and language, kept ≤ 90 days |
+| NFR-04 | Privacy | No third-party requests, trackers or cookies; fonts self-hosted; no private identifiers published; the form stores only name, email, message, language and a salted hash of the IP address (for the rate limit), kept ≤ 90 days |
 | NFR-05 | Security | HTTPS enforced by redirect; server-side validation and prepared statements; secrets outside the repository; security headers (CSP, X-Content-Type-Options, Referrer-Policy); honeypot and rate limit on the form; graceful failure messages without stack traces |
 | NFR-06 | Performance | Lighthouse Performance ≥ 90 (mobile) on the Home page; each page ≤ 1 MB transferred; images lazy-loaded with explicit dimensions |
 | NFR-07 | Maintainability | Content separated from presentation (JSON per language); reusable components; README.md and AGENTS.md describe commands and conventions; HTML validation and link check scripts; meaningful commits |
@@ -215,8 +215,8 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-08 | Responsive header with accessible mobile menu | FR-11, NFR-01, AC-05 | Must | M | 1 | Done (v0.1.0) |
 | B-09 | Deploy the prototype to InfinityFree (HTTPS) | T8, Checkpoint 3 | Must | M | 1 | To do |
 | B-10 | Contact form: client validation and translated messages | FR-08, AC-07 | Must | M | 1 (moved from 2) | Done (v0.1.0) |
-| B-11 | `contact.php` + MySQL: server validation, honeypot, rate limit, retention | FR-08, FR-13, NFR-05, AC-08 | Must | L | 2 | To do |
-| B-12 | `.htaccess`: HTTPS redirect, security headers, 404 | NFR-05, FR-10, AC-12 | Must | S | 2 | To do |
+| B-11 | `contact.php` + MySQL: server validation, honeypot, rate limit, retention | FR-08, FR-13, NFR-05, AC-08 | Must | L | 2 | Implemented (v0.2.0); server tests TC-10…TC-12 run on the hosting |
+| B-12 | `.htaccess`: HTTPS redirect, security headers, 404 | NFR-05, FR-10, AC-12 | Must | S | 2 | Implemented; verified on the hosting by TC-13, TC-18 |
 | B-13 | Accessibility pass (axe, keyboard walkthrough, contrast) | NFR-03, AC-09, AC-10 | Must | M | 2 | To do |
 | B-14 | Translation review (self, Gemini, native-speaker check) | T5, NFR-09 | Must | M | 2 | To do |
 | B-15 | Execute ≥ 12 tests, traceability matrix, user test with another person | T6 | Must | L | 2 | To do |

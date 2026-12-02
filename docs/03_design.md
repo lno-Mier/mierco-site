@@ -74,12 +74,15 @@ The site is a **static site generated at build time**, plus **one small PHP endp
 | `components/Footer.astro` | Copyright, professional links, link to the privacy statement | BaseLayout |
 | `components/SubjectList.astro` | Completed subjects grouped by semester | Education |
 | `components/ProjectCard.astro` | Title, status, role, technologies, description, highlights, gallery, safe link | Projects |
-| `components/ContactForm.astro` (with its own `<script>`) | Form markup, client validation, fetch to the API, translated messages, `aria-live` status | Contact |
+| `components/ContactForm.astro` + `public/js/contact-form.js` | Form markup, client validation, fetch to the API, translated messages, `aria-live` status | Contact |
 | Shared CSS classes in `styles/global.css` | `.card`, `.grid`, `.section`, `.btn`, `.chip`, `.badge`, `dl.facts`: shared layout blocks | all pages |
-| `scripts/site.ts` | Mobile menu, saving the language choice, reveal-on-scroll | BaseLayout |
+| `public/js/site.js`, `public/js/lang-redirect.js` | Mobile menu, saving the language choice, reveal-on-scroll; root redirect (plain external scripts, see DD-07) | BaseLayout, root page |
 | `i18n/utils.ts` | `ui(lang)`, `data(lang)`, `fill()`, `localizedPath(lang, page)`, `pageTitle()`, `getLangFromUrl()`, list of languages and pages | all components |
 | `scripts/check-i18n.mjs` (build-time check) | Same keys in all languages; `lang`, titles, one `h1`, hreflang in `dist/`; `TODO` check for release | `npm run check:i18n` |
-| `public/api/contact.php` | Server validation, anti-spam, rate limit, insert, retention cleanup, JSON responses (v0.1.0: placeholder returning 501) | ContactForm |
+| `public/api/contact.php` | Server validation, anti-spam, rate limit, insert, retention cleanup, JSON responses; translated HTML reply for browsers without JavaScript | ContactForm |
+| `pages/api/contact-messages.json.ts` | Build-time endpoint: writes the translated result messages to `dist/api/contact-messages.json` for `contact.php` (no duplicated texts) | contact.php |
+| `public/.htaccess`, `public/api/.htaccess` | HTTPS redirect, security headers and CSP, 404 page, caching; blocks direct access to `config*.php` | Apache |
+| `server/config.example.php`, `server/schema.mysql.sql` | Template for the server-only `config.php`; table definition (not deployed) | deployment |
 
 ### 3.2 Navigation
 
@@ -114,13 +117,13 @@ The site is a **static site generated at build time**, plus **one small PHP endp
 | Page content and UI strings | JSON files in Git (`src/data`, `src/i18n`) | Version history, review through diffs, content kept apart from presentation (AC-13) |
 | Images | `public/images/…`, optimised WebP with explicit width and height | Static, cacheable |
 | Language preference | Visitor's `localStorage` (`lang`) | No cookies, no personal data |
-| Contact messages | MySQL table `contact_messages` on InfinityFree | The only runtime data; deleted after 90 days |
+| Contact messages | MySQL table `contact_messages` on InfinityFree | The only runtime data: name, email, message, page language and a salted SHA-256 hash of the IP (rate limit only, the IP itself is never stored); deleted after 90 days |
 | DB credentials | `htdocs/api/config.php` (git-ignored, never echoed; `.htaccess` denies direct access to `config*.php`) | Secrets stay out of the repository |
 
 ```sql
 CREATE TABLE contact_messages (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at  DATETIME     NOT NULL,            -- written by contact.php in UTC
   lang        CHAR(2)      NOT NULL,
   name        VARCHAR(100) NOT NULL,
   email       VARCHAR(254) NOT NULL,
@@ -147,6 +150,7 @@ the success path and the failure path. Use cases are in `docs/diagrams/use-cases
 | **DD-04** | **Self-hosted fonts** (Fontsource: Nunito, Fredoka for the logo) | Google Fonts CDN; system fonts only | Privacy (no third-party requests, NFR-04); Nunito covers the Kazakh Cyrillic letters; visual match with the rounded logo | Slightly larger repository; subsetting needed for performance |
 | **DD-05** | **No authentication** | Login with a password-protected gallery | Nothing private is published, so there is nothing to protect; avoids a cosmetic or weak login (the brief gives no credit for that) | No private photo area; future versions would need a real threat model |
 | **DD-06** | **Dark theme only** (brand colours) | Light theme or a toggle | Matches the Mierco brand; less scope for the deadline | Some users prefer light themes (backlog B-20, Won't for this release) |
+| **DD-07** | **Scripts as external files** in `public/js/` (`<script src defer>`) | Astro-bundled `<script>` blocks (Astro inlines them into the HTML); adding CSP hashes after every build | A strict Content-Security-Policy `script-src 'self'` blocks injected inline scripts; no build-specific hashes to maintain in `.htaccess` | The three scripts are plain JavaScript without TypeScript checking or bundling, so they are kept small and simple |
 
 ## 6. Visual design system
 
@@ -175,7 +179,7 @@ the success path and the failure path. Use cases are in `docs/diagrams/use-cases
 |---|---|---|
 | Visitors' messages | Injection, data leak | PDO prepared statements; messages never rendered on the site; 90-day retention |
 | Hosting and DB credentials | Leak through the repository or web | `config.php` git-ignored; `.htaccess` denies `config*.php`; no credentials in the report |
-| Site availability and DB size | Spam bots | Honeypot field, minimum fill time (3 s), rate limit (5 messages per hour per IP hash), body size limit (10 KB) |
+| Site availability and DB size | Spam bots | Honeypot field, minimum time on the page (3 s, measured in the browser, so clock differences do not matter), rate limit (5 messages per hour per IP hash and 100 per day in total), body size limit (10 KB) |
 | Visitors' transport | Eavesdropping, tampering | HTTPS with a forced redirect; HSTS after HTTPS is verified |
 | Page integrity | XSS, clickjacking, MIME sniffing | Static pages with no user content; CSP `default-src 'self'`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` |
 | Error details | Information disclosure | Generic JSON error codes; `display_errors` off in the endpoint; errors logged, not shown |

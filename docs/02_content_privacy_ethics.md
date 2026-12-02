@@ -58,7 +58,7 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 | GitHub, LinkedIn, Telegram username | **Public** | Professional contact channels chosen by me |
 | Photo of me | **Public** (optional) | Only my own photo |
 | Photos of or information about other people (classmates, team members, family) | Omitted | Only with written permission from that person, stored in `content/permissions/` |
-| Contact form submissions | Private | Stored in MySQL, never shown on the site, deleted after 90 days |
+| Contact form submissions | Private | Name, email, message and page language stored in MySQL with a salted hash of the IP address (rate limit only, the IP itself is not stored); never shown on the site; deleted after 90 days |
 
 ---
 
@@ -83,7 +83,8 @@ profiles (GitHub, LinkedIn, Telegram username). My phone number and personal ema
 **Privacy statement (English source text; translated into Kazakh and Russian on the site):**
 
 > This website does not use cookies, analytics or tracking. If you send a message through the contact form,
-> I receive your name, email address, message and the language of the page. I use them only to reply to you.
+> I receive your name, email address, message and the language of the page. To limit spam, the server also
+> stores a one-way hash of your IP address, not the address itself. I use this data only to reply to you.
 > Messages are stored on my hosting provider's database (InfinityFree) and deleted after 90 days at the
 > latest. You can ask me to delete your message earlier by writing to me. Your language choice is saved
 > only in your own browser (localStorage).

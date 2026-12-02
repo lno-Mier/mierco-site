@@ -22,23 +22,29 @@ the sources you opened yourself.
 1. Create an InfinityFree account. Use your own email, a unique password and 2FA if offered. **Never share
    this password with AI tools or in the report.**
 2. **Create Account → free subdomain**: try `24b031905` on the `freedev.app` domain. If it is taken, pick a
-   neutral name and update the README, the docs and `04_Demo.txt`.
+   neutral name and update `site/astro.config.mjs` (`site`), the README, the docs and `04_Demo.txt`.
 3. **SSL Certificates:** request or activate the certificate for the subdomain and wait until it is active.
-4. **MySQL Databases:** create the database `contact`. Note the host, database name, user and password
-   **only** in the local `config.php`.
-5. **phpMyAdmin:** run the `CREATE TABLE contact_messages …` statement from `docs/03_design.md` §3.4.
+   Until then, comment out the HTTPS redirect block (section 1) in `htdocs/.htaccess`.
+4. **MySQL Databases:** create a database (for example `contact`). Write down the host, database name and user.
+5. **phpMyAdmin:** run `site/server/schema.mysql.sql` (creates `contact_messages`).
+6. **Create `config.php` on the server:** File Manager → `htdocs/api/` → New File `config.php` → paste
+   `site/server/config.example.php` and fill in the DSN, user, password and a long random `ip_salt`. Do it
+   directly on the server, so the real password never touches the repository or an AI tool.
 
 ## 3. Release procedure (every deployment)
 
 ```text
-1. cd site && npm ci && npm run build && npm run validate && npm run links   # all green
-2. Check: no "TODO" in dist/ (grep), config.php NOT inside dist/
-3. Zip the CONTENTS of site/dist/ → release-vX.Y.Z.zip
-4. InfinityFree → File Manager → htdocs/ → Upload & Unzip the zip
-   (first time: also upload api/config.php created from config.example.php)
-5. Open the HTTPS URL and run the deployed tests in docs/05_testing.md
-6. git tag -a vX.Y.Z -m "Release vX.Y.Z" && git push --tags
-7. Record the release in the table below
+1. cd site && npm ci && npm run build
+2. npm run validate && npm run links && npm run check:release      # all green, no TODO left
+3. Check that dist/ contains .htaccess, api/.htaccess, api/contact.php and api/contact-messages.json,
+   and does NOT contain config.php
+4. Zip the CONTENTS of site/dist/ → release-vX.Y.Z.zip
+   (Windows Explorer hides .htaccess files: check that both are inside the zip)
+5. InfinityFree → File Manager → htdocs/ → Upload & Unzip the zip (config.php on the server is kept)
+6. Open the HTTPS URL; run the deployed tests in docs/05_testing.md, including
+   site/tests/contact-api.console.js in the browser console (TC-10, TC-11)
+7. git tag -a vX.Y.Z -m "Release vX.Y.Z" && git push --tags
+8. Record the release in the table below
 ```
 
 ## 4. Release log

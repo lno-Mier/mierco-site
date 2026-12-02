@@ -27,6 +27,9 @@ clip-cutting service, paid services.
 | `site/src/layouts/BaseLayout.astro` | `<html lang>`, metadata, hreflang alternates, skip link |
 | `site/src/pages/[lang]/...` | Routes generated for each language |
 | `site/public/api/contact.php` | The only server-side code (contact form → MySQL) |
+| `site/public/js/*.js` | Plain external scripts: menu, language memory, reveal, root redirect, form (strict CSP, DD-07) |
+| `site/server/` | `config.example.php` and `schema.mysql.sql`: not deployed; the real `config.php` exists only on the server |
+| `site/tests/contact-api.console.js` | Server-side tests of the endpoint, run in the browser console on the deployed site |
 | `site/public/.htaccess` | HTTPS redirect, security headers, 404 handler |
 | `content/about-me.md` | Owner questionnaire: the **only** allowed source of personal facts |
 | `docs/` | Engineering documentation (requirements, design, tests, AI log, deployment) |
