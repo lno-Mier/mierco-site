@@ -57,7 +57,7 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 | Personal email address | Private | Given in the questionnaire, but not displayed and not written to the public repository; visitors use the contact form or Telegram |
 | GitHub and Telegram username | **Public** | Professional contact channels chosen by me (no LinkedIn) |
 | Client project name (luxhanters) | **Public** | My own freelance work; only the project name and type are published, no client data or private links |
-| Private study details | Omitted (owner to decide) | Close to grade information, so the site states only the lesson learned ("studies must never be neglected") |
+| Private study details | Omitted (my decision, 2026-12-02) | Close to grade information, so the site states only the lesson learned ("studies must never be neglected") |
 | Photo of me | **Public** (optional) | Only my own photo |
 | Photos of or information about other people (classmates, team members, family) | Omitted | Only with written permission from that person, stored in `content/permissions/` |
 | Contact form submissions | Private | Name, email, message and page language stored in MySQL with a salted hash of the IP address (rate limit only, the IP itself is not stored); never shown on the site; deleted after 90 days |
