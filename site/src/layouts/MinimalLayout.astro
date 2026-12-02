@@ -1,0 +1,45 @@
+---
+// Shell for language-neutral pages: the root language chooser and the 404 page (FR-10, FR-12).
+import '@fontsource-variable/nunito';
+import '@fontsource/fredoka/latin-600.css';
+import '../styles/global.css';
+import { languages } from '../i18n/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL('https://24b031905.freedev.app');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/`, site).href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/en/', site).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0E0F12" />
+  </head>
+  <body>
+    <main id="main" class="minimal">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .minimal {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+  }
+</style>

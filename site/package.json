@@ -1,0 +1,29 @@
+{
+  "name": "mierco-site",
+  "description": "Personal website of Mansur Murat (Mierco), KBTU TSIS #01: kk / ru / en",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:release": "node scripts/check-i18n.mjs --release",
+    "validate": "html-validate \"dist/**/*.html\"",
+    "links": "linkinator ./dist --config linkinator.config.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource/fredoka": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "html-validate": "^11.24.0",
+    "linkinator": "^8.1.0",
+    "typescript": "^6.0.3"
+  }
+}

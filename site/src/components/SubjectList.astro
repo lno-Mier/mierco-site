@@ -1,0 +1,42 @@
+---
+// Completed subjects grouped by semester, without grades (FR-04, AC-02).
+interface Group {
+  semester: string;
+  items: { name: string; text: string }[];
+}
+interface Props {
+  groups: Group[];
+}
+const { groups } = Astro.props;
+---
+
+<div class="subjects">
+  {
+    groups.map((group) => (
+      <section class="subjects__group" data-reveal>
+        <h3>{group.semester}</h3>
+        <ul class="grid">
+          {group.items.map((item) => (
+            <li class="card">
+              <h4>{item.name}</h4>
+              <p class="muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .subjects {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  h4 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+</style>

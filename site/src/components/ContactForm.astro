@@ -1,0 +1,292 @@
+---
+// Contact form (FR-08, AC-07, AC-08). Client validation for usability; the server validates again.
+import { data, ui, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = ui(lang);
+const telegram = data(lang).contact.links.find((l) => l.label === 'Telegram');
+const messages = JSON.stringify({
+  errors: u.contact.errors,
+  result: u.contact.result,
+  send: u.contact.send,
+  sending: u.contact.sending,
+  alternative: u.contact.alternative,
+  altUrl: telegram && telegram.url !== '#' ? telegram.url : '',
+  altLabel: telegram ? telegram.label : '',
+});
+---
+
+<form
+  class="card contact-form"
+  action="/api/contact.php"
+  method="post"
+  novalidate
+  data-contact-form
+  data-lang={lang}
+  data-messages={messages}
+>
+  <p class="muted form-hint">{u.contact.requiredHint}</p>
+
+  <div class="field">
+    <label for="cf-name">{u.contact.name}</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="cf-name-error" />
+    <p class="field-error" id="cf-name-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">{u.contact.email}</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="cf-email-error" />
+    <p class="field-error" id="cf-email-error" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">{u.contact.message}</label>
+    <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="2000" aria-describedby="cf-message-error"></textarea>
+    <p class="field-error" id="cf-message-error" hidden></p>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">{u.contact.honeypot}</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="started_at" value="" data-started-at />
+  <input type="hidden" name="lang" value={lang} />
+
+  <button class="btn btn-primary" type="submit">{u.contact.send}</button>
+  <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+</form>
+
+<script>
+  type Messages = {
+    errors: Record<string, string>;
+    result: Record<string, string>;
+    send: string;
+    sending: string;
+    alternative: string;
+    altUrl: string;
+    altLabel: string;
+  };
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const length = (value: string) => [...value].length;
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const msgs = JSON.parse(form.dataset.messages ?? '{}') as Messages;
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const startedAt = form.querySelector<HTMLInputElement>('[data-started-at]')!;
+    const fields = {
+      name: form.querySelector<HTMLInputElement>('#cf-name')!,
+      email: form.querySelector<HTMLInputElement>('#cf-email')!,
+      message: form.querySelector<HTMLTextAreaElement>('#cf-message')!,
+    };
+    startedAt.value = String(Date.now());
+
+    function setError(input: HTMLInputElement | HTMLTextAreaElement, message: string | null) {
+      const error = document.getElementById(`${input.id}-error`);
+      if (!error) return;
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        error.textContent = message;
+        error.hidden = false;
+      } else {
+        input.removeAttribute('aria-invalid');
+        error.textContent = '';
+        error.hidden = true;
+      }
+    }
+
+    function check(name: keyof typeof fields): string | null {
+      const value = fields[name].value.trim();
+      if (name === 'name') {
+        if (!value) return msgs.errors.nameRequired;
+        if (length(value) < 2 || length(value) > 100) return msgs.errors.nameLength;
+      }
+      if (name === 'email') {
+        if (!value) return msgs.errors.emailRequired;
+        if (!EMAIL_RE.test(value) || value.length > 254) return msgs.errors.emailInvalid;
+      }
+      if (name === 'message') {
+        if (!value) return msgs.errors.messageRequired;
+        if (length(value) < 10 || length(value) > 2000) return msgs.errors.messageLength;
+      }
+      return null;
+    }
+
+    function validate(): HTMLElement | null {
+      let firstInvalid: HTMLElement | null = null;
+      (Object.keys(fields) as (keyof typeof fields)[]).forEach((name) => {
+        const message = check(name);
+        setError(fields[name], message);
+        if (message && !firstInvalid) firstInvalid = fields[name];
+      });
+      return firstInvalid;
+    }
+
+    function showStatus(kind: 'ok' | 'error', text: string, withAlternative = false) {
+      status.className = `form-status form-status--${kind}`;
+      status.replaceChildren(document.createTextNode(text));
+      if (withAlternative && msgs.altUrl) {
+        const p = document.createElement('p');
+        p.append(document.createTextNode(`${msgs.alternative} `));
+        const a = document.createElement('a');
+        a.href = msgs.altUrl;
+        a.rel = 'noopener noreferrer';
+        a.target = '_blank';
+        a.textContent = msgs.altLabel;
+        p.append(a);
+        status.append(p);
+      }
+    }
+
+    // After the first error, re-check a field when the user leaves it.
+    (Object.keys(fields) as (keyof typeof fields)[]).forEach((name) => {
+      fields[name].addEventListener('blur', () => {
+        if (fields[name].hasAttribute('aria-invalid')) setError(fields[name], check(name));
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.replaceChildren();
+      const firstInvalid = validate();
+      if (firstInvalid) {
+        showStatus('error', msgs.errors.summary);
+        firstInvalid.focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = msgs.sending;
+      const body = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        let result: { ok?: boolean; error?: string } | null = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+        if (response.ok && result?.ok) {
+          showStatus('ok', msgs.result.ok);
+          form.reset();
+          startedAt.value = String(Date.now());
+        } else {
+          const code = result?.error && msgs.result[result.error] ? result.error : 'server';
+          showStatus('error', msgs.result[code], code === 'server' || code === 'not_implemented');
+        }
+      } catch {
+        showStatus('error', msgs.result.network, true);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = msgs.send;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .form-hint {
+    margin: 0;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  label {
+    font-weight: 800;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .field-error {
+    margin: 0;
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .btn {
+    justify-self: start;
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  .form-status {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  .form-status :global(p) {
+    margin: 6px 0 0;
+    font-weight: 600;
+  }
+
+  .form-status--ok {
+    background: rgba(198, 244, 50, 0.12);
+    border: 1px solid var(--accent);
+  }
+
+  .form-status--error {
+    background: rgba(255, 138, 128, 0.1);
+    border: 1px solid var(--danger);
+  }
+
+  @media (max-width: 520px) {
+    .btn {
+      justify-self: stretch;
+    }
+  }
+</style>

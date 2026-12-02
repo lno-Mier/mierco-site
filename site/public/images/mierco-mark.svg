@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -1 52 52" width="52" height="52" role="img" aria-label="Mierco">
+  <!-- Mierco mark: a play button sliced diagonally; the lower piece is shifted (3, 2) and lime.
+       Pieces are explicit paths (no clip-path) so every renderer draws them the same way. -->
+  <path d="M0.666 29.614A24 24 0 1 1 47.536 19.302Z" fill="#F2F3F5"/>
+  <path d="M19 14.5L31.984 22.723L19 25.58Z" fill="#0E0F12"/>
+  <g transform="translate(3 2)">
+    <path d="M47.933 22.215A24 24 0 0 1 1.527 32.424Z" fill="#C6F432"/>
+    <path d="M19 28.58L30.903 25.961L19 33.5Z" fill="#0E0F12"/>
+  </g>
+</svg>

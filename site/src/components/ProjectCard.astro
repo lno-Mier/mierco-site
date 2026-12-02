@@ -1,0 +1,141 @@
+---
+// Project card (FR-06, AC-06): title, status, role, technologies, description, safe external link, gallery.
+import { ui, type Lang } from '../i18n/utils';
+
+interface Project {
+  id: string;
+  title: string;
+  status: string;
+  role: string;
+  tech: string[];
+  description: string;
+  highlights: string[];
+  link: string | null;
+  gallery: { src: string; alt: string }[];
+}
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const u = ui(lang);
+---
+
+<article class="card project" id={project.id} data-reveal>
+  <div class="project__head">
+    <h2>{project.title}</h2>
+    <p class="badge"><span class="visually-hidden">{u.projects.status}: </span>{project.status}</p>
+  </div>
+
+  <p class="project__desc">{project.description}</p>
+
+  <dl class="facts">
+    <dt>{u.projects.role}</dt>
+    <dd>{project.role}</dd>
+    <dt>{u.projects.tech}</dt>
+    <dd>
+      <ul class="chips">{project.tech.map((t) => <li class="chip">{t}</li>)}</ul>
+    </dd>
+  </dl>
+
+  {
+    project.highlights.length > 0 && (
+      <>
+        <h3>{u.projects.highlights}</h3>
+        <ul class="highlights">
+          {project.highlights.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    project.gallery.length > 0 && (
+      <>
+        <h3>{u.projects.gallery}</h3>
+        <ul class="gallery">
+          {project.gallery.map((img) => (
+            <li>
+              <img src={img.src} alt={img.alt} width="390" height="844" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    project.link && (
+      <a class="btn btn-secondary" href={project.link} target="_blank" rel="noopener noreferrer">
+        {u.projects.link}
+        <span class="visually-hidden">{u.common.newTab}</span>
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .project {
+    padding: clamp(20px, 3vw, 32px);
+  }
+
+  .project__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+
+  .project__head h2 {
+    margin: 0;
+  }
+
+  .project__head .badge {
+    margin: 0;
+  }
+
+  .project__desc {
+    max-width: 52rem;
+  }
+
+  .highlights {
+    display: grid;
+    gap: 10px;
+    margin-bottom: var(--space-3);
+  }
+
+  .highlights li {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .gallery {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    margin-bottom: var(--space-2);
+  }
+
+  .gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+</style>

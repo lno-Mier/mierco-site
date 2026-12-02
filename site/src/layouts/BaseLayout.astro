@@ -1,0 +1,56 @@
+---
+// Shared page shell: <html lang>, translated metadata, hreflang alternates, skip link, header, footer (FR-11, NFR-09, AC-09).
+import '@fontsource-variable/nunito';
+import '@fontsource/fredoka/latin-600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { languages, pageDescription, pageSlug, pageTitle, ui, type Lang, type PageKey } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const site = Astro.site ?? new URL('https://24b031905.freedev.app');
+const slug = pageSlug(page);
+const title = pageTitle(lang, page);
+const description = pageDescription(lang, page);
+const canonical = new URL(`/${lang}/${slug}`, site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}/${slug}`, site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(`/en/${slug}`, site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0E0F12" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <noscript>
+      <style is:inline>
+        .menu-toggle { display: none !important; }
+        .site-menu { display: flex !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui(lang).skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

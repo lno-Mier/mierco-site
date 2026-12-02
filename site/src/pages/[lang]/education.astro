@@ -1,0 +1,69 @@
+---
+// Education (FR-03, FR-04, AC-02): KBTU, previous high school, completed subjects (no grades).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SubjectList from '../../components/SubjectList.astro';
+import { data, languages, ui, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const u = ui(lang);
+const d = data(lang);
+const kbtu = d.education.kbtu;
+const school = d.education.highSchool;
+---
+
+<BaseLayout lang={lang} page="education">
+  <div class="page-head container">
+    <h1>{u.pages.education.title}</h1>
+    <p class="lead">{u.pages.education.description}</p>
+  </div>
+
+  <section class="section container" aria-labelledby="kbtu-title">
+    <div class="card" data-reveal>
+      <h2 id="kbtu-title">{u.education.kbtuTitle}</h2>
+      <p class="kbtu-name">{kbtu.university}</p>
+      <dl class="facts">
+        <dt>{u.education.faculty}</dt>
+        <dd>{kbtu.faculty}</dd>
+        <dt>{u.education.major}</dt>
+        <dd>{kbtu.major}</dd>
+        <dt>{u.education.year}</dt>
+        <dd>{kbtu.year}</dd>
+      </dl>
+      <p class="muted">{kbtu.about}</p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="school-title">
+    <div class="card" data-reveal>
+      <h2 id="school-title">{u.education.schoolTitle}</h2>
+      <dl class="facts">
+        <dt>{u.education.schoolName}</dt>
+        <dd>{school.name}</dd>
+        <dt>{u.education.city}</dt>
+        <dd>{school.city}</dd>
+        <dt>{u.education.years}</dt>
+        <dd>{school.years}</dd>
+        <dt>{u.education.profile}</dt>
+        <dd>{school.profile}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="subjects-title">
+    <h2 id="subjects-title">{u.education.subjectsTitle}</h2>
+    <p class="muted">{u.education.subjectsIntro}</p>
+    <SubjectList groups={d.education.subjects} />
+  </section>
+</BaseLayout>
+
+<style>
+  .kbtu-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+</style>

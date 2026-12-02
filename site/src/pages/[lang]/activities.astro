@@ -1,0 +1,41 @@
+---
+// Activities (FR-05): hobbies, achievements (text only, no documents) and extracurricular activities.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { data, languages, ui, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const u = ui(lang);
+const d = data(lang);
+const groups = [
+  { id: 'hobbies', title: u.activities.hobbies, items: d.activities.hobbies },
+  { id: 'achievements', title: u.activities.achievements, items: d.activities.achievements },
+  { id: 'extracurricular', title: u.activities.extracurricular, items: d.activities.extracurricular },
+];
+---
+
+<BaseLayout lang={lang} page="activities">
+  <div class="page-head container">
+    <h1>{u.pages.activities.title}</h1>
+    <p class="lead">{u.activities.intro}</p>
+  </div>
+
+  {
+    groups.map((group) => (
+      <section class="section container" id={group.id} aria-labelledby={`${group.id}-title`}>
+        <h2 id={`${group.id}-title`}>{group.title}</h2>
+        <ul class="grid">
+          {group.items.map((item) => (
+            <li class="card" data-reveal>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

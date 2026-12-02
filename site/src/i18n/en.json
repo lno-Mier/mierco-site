@@ -1,0 +1,101 @@
+{
+  "lang": { "name": "English", "short": "ENG" },
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "activities": "Activities",
+    "contact": "Contact",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "languages": "Language"
+  },
+  "logo": { "home": "Mierco — home page" },
+  "pages": {
+    "home": { "title": "{name} — Mierco", "description": "{name} (Mierco), a KBTU student: education, projects, interests and plans." },
+    "education": { "title": "Education", "description": "My studies at KBTU, my previous school and the subjects I have completed." },
+    "projects": { "title": "Projects", "description": "My projects, including Mierco Clips: a concept for cutting long videos into vertical shorts." },
+    "activities": { "title": "Activities", "description": "Hobbies, achievements and extracurricular activities." },
+    "contact": { "title": "Contact", "description": "How to contact me and how messages sent through this website are handled." }
+  },
+  "common": { "newTab": "(opens in a new tab)" },
+  "home": {
+    "ctaProjects": "View projects",
+    "ctaContact": "Contact me",
+    "nowTitle": "Now",
+    "plansTitle": "Future plans",
+    "plansStudy": "Study",
+    "plansCareer": "Career",
+    "featuredTitle": "Featured project",
+    "featuredLink": "See the case study"
+  },
+  "education": {
+    "kbtuTitle": "Studies at KBTU",
+    "faculty": "School",
+    "major": "Major",
+    "year": "Year of study",
+    "schoolTitle": "Before KBTU",
+    "schoolName": "School",
+    "city": "City",
+    "years": "Years",
+    "profile": "Profile",
+    "subjectsTitle": "Completed subjects",
+    "subjectsIntro": "Selected subjects I have completed and what I learned in them. Grades are not published."
+  },
+  "projects": {
+    "intro": "Things I have built or designed. Links are shown only where they are safe to publish.",
+    "role": "My role",
+    "tech": "Technologies",
+    "status": "Status",
+    "highlights": "How it works",
+    "gallery": "Interface design",
+    "link": "Open project"
+  },
+  "activities": {
+    "intro": "What I do outside lectures.",
+    "hobbies": "Hobbies",
+    "achievements": "Achievements",
+    "extracurricular": "Extracurricular activities"
+  },
+  "contact": {
+    "intro": "Write to me through the form or find me on the profiles below. I don't publish my phone number or personal email.",
+    "linksTitle": "Find me online",
+    "formTitle": "Write to me",
+    "requiredHint": "All fields are required.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "honeypot": "Leave this field empty",
+    "send": "Send",
+    "sending": "Sending…",
+    "privacyTitle": "Privacy",
+    "alternative": "You can also write to me on Telegram:",
+    "errors": {
+      "summary": "Please correct the highlighted fields.",
+      "nameRequired": "Please enter your name.",
+      "nameLength": "Name must be 2–100 characters.",
+      "emailRequired": "Please enter your email.",
+      "emailInvalid": "Enter a valid email address, e.g. name@example.com.",
+      "messageRequired": "Please write a message.",
+      "messageLength": "Message must be 10–2000 characters."
+    },
+    "result": {
+      "ok": "Thank you! Your message has been sent. I will reply soon.",
+      "validation": "The server could not accept the form. Please check the fields.",
+      "rate_limited": "Too many messages. Please try again in an hour.",
+      "spam": "The message looks automated and was not sent.",
+      "server": "Something went wrong on the server. Please try again later.",
+      "not_implemented": "The form is not connected yet.",
+      "network": "Could not reach the server. Check your connection and try again."
+    }
+  },
+  "footer": { "rights": "© {year} {name} (Mierco)", "privacy": "Privacy" },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "home": "Go to the home page"
+  },
+  "chooser": { "choose": "Choose a language" }
+}

@@ -1,0 +1,62 @@
+---
+// Custom 404 page in three languages (FR-10, AC-12). Apache serves it through ErrorDocument in .htaccess.
+import MinimalLayout from '../layouts/MinimalLayout.astro';
+import Logo from '../components/Logo.astro';
+import { languages, ui } from '../i18n/utils';
+---
+
+<MinimalLayout title={`404 — ${ui('en').notFound.title}`} description={ui('en').notFound.text} noindex>
+  <div class="not-found">
+    <Logo href="/" label={ui('en').logo.home} size="lg" />
+    <p class="code" aria-hidden="true">404</p>
+    <h1>
+      {languages.map((l, i) => <span lang={l}>{ui(l).notFound.title}{i < languages.length - 1 ? ' · ' : ''}</span>)}
+    </h1>
+    <ul class="not-found__list">
+      {
+        languages.map((l) => (
+          <li lang={l} class="card">
+            <p>{ui(l).notFound.text}</p>
+            <a class="btn btn-primary" href={`/${l}/`} hreflang={l}>
+              {ui(l).notFound.home} ({ui(l).lang.short})
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</MinimalLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    max-width: 960px;
+  }
+
+  .code {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+  }
+
+  h1 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+
+  .not-found__list {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    width: 100%;
+  }
+
+  .not-found__list .card {
+    display: grid;
+    gap: 12px;
+    align-content: space-between;
+  }
+</style>

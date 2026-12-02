@@ -1,0 +1,80 @@
+---
+// Mierco wordmark (logo variant B): "mierc" + play button instead of "o", sliced diagonally.
+// Two stacked copies with clip-path; the lower copy is lime and shifted (docs/03_design.md §6).
+interface Props {
+  href: string;
+  label: string;
+  size?: 'md' | 'lg';
+}
+const { href, label, size = 'md' } = Astro.props;
+---
+
+<a class:list={['logo', `logo--${size}`]} href={href} aria-label={label}>
+  <span class="logo__layer logo__top" aria-hidden="true">
+    mierc<svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="24" fill="currentColor"></circle><path d="M19 14.5v19l15-9.5z" class="logo__tri"></path></svg>
+  </span>
+  <span class="logo__layer logo__bottom" aria-hidden="true">
+    mierc<svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="24" fill="currentColor"></circle><path d="M19 14.5v19l15-9.5z" class="logo__tri"></path></svg>
+  </span>
+</a>
+
+<style>
+  /* Both copies sit in the same grid cell, so they line up exactly; only the lower one is shifted. */
+  .logo {
+    display: inline-grid;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 4px;
+    font-family: var(--font-logo);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .logo--lg {
+    font-size: clamp(56px, 12vw, 96px);
+  }
+
+  .logo__layer {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+
+  .logo__top {
+    color: var(--text);
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 68%);
+  }
+
+  .logo__bottom {
+    color: var(--accent);
+    clip-path: polygon(0 calc(68% + 2px), 100% calc(50% + 2px), 100% 100%, 0 100%);
+    transform: translate(0.1em, 0.035em);
+  }
+
+  .logo svg {
+    width: 0.53em;
+    height: 0.53em;
+    margin-left: 0.06em;
+    margin-bottom: -0.03em;
+    flex: none;
+  }
+
+  .logo__tri {
+    fill: var(--bg);
+  }
+
+  .logo:hover .logo__bottom {
+    transform: translate(0.14em, 0.06em);
+    transition: transform 0.2s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo:hover .logo__bottom {
+      transform: translate(0.1em, 0.035em);
+    }
+  }
+</style>

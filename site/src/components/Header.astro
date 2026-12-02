@@ -1,0 +1,171 @@
+---
+// Same header on every page: logo, navigation, language switcher (FR-11). Mobile menu below 900px (AC-04, AC-05).
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { pages, localizedPath, ui, type Lang, type PageKey } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const u = ui(lang);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <Logo href={localizedPath(lang, 'home')} label={u.logo.home} />
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+      data-label-open={u.nav.menuOpen}
+      data-label-close={u.nav.menuClose}
+    >
+      <span class="visually-hidden" data-menu-label>{u.nav.menuOpen}</span>
+      <svg class="icon-open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"
+        ><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+      >
+      <svg class="icon-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"
+        ><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+      >
+    </button>
+
+    <div class="site-menu" id="site-menu" data-menu>
+      <nav aria-label={u.nav.label}>
+        <ul class="nav-list">
+          {
+            pages.map((p) => (
+              <li>
+                <a href={localizedPath(lang, p)} aria-current={p === page ? 'page' : undefined}>
+                  {u.nav[p]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <LanguageSwitcher lang={lang} page={page} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14, 15, 18, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: var(--header-h);
+  }
+
+  .site-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 4px;
+  }
+
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .nav-list a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .nav-list a[aria-current='page'] {
+    color: var(--text);
+    background: var(--surface-2);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menu-toggle .icon-close,
+  .menu-toggle[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  @media (max-width: 899px) {
+    .header-inner {
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .site-menu {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      padding: 8px 0 20px;
+    }
+
+    .site-menu.is-open {
+      display: flex;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-list a {
+      width: 100%;
+      min-height: 52px;
+      font-size: 1.1rem;
+      border-radius: 0;
+      border-bottom: 1px solid var(--border);
+      background: none;
+      color: var(--text);
+    }
+
+    .nav-list a[aria-current='page'] {
+      box-shadow: inset 3px 0 0 var(--accent);
+      background: var(--surface);
+    }
+  }
+</style>

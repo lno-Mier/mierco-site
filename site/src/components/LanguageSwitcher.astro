@@ -1,0 +1,102 @@
+---
+// Links to the SAME page in the other languages (FR-02, AC-03). The choice is saved in localStorage by site.ts.
+import { languages, localizedPath, ui, type Lang, type PageKey } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+---
+
+<div class="lang-switch">
+  <span class="lang-switch__label" id="lang-switch-label">{ui(lang).nav.languages}</span>
+  <ul aria-labelledby="lang-switch-label">
+    {
+      languages.map((l) => (
+        <li>
+          <a
+            href={localizedPath(l, page)}
+            hreflang={l}
+            lang={l}
+            aria-label={ui(l).lang.name}
+            aria-current={l === lang ? 'true' : undefined}
+            data-set-lang={l}
+          >
+            {ui(l).lang.short}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lang-switch__label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  ul {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--border);
+    color: var(--text);
+  }
+
+  a[aria-current='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  @media (min-width: 900px) {
+    .lang-switch__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .lang-switch {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    a {
+      min-height: 44px;
+      min-width: 64px;
+    }
+  }
+</style>

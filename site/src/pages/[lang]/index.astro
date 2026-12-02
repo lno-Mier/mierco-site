@@ -1,0 +1,122 @@
+---
+// Home (FR-01, FR-07, AC-01): name, intro, KBTU program, "Now", featured project, future plans.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { data, languages, localizedPath, ui, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const u = ui(lang);
+const d = data(lang);
+const featured = d.projects[0];
+---
+
+<BaseLayout lang={lang} page="home">
+  <section class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow">{d.person.nickname} · {d.person.program}</p>
+      <h1>{d.person.name}</h1>
+      <p class="lead">{d.person.intro}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={localizedPath(lang, 'projects')}>{u.home.ctaProjects}</a>
+        <a class="btn btn-secondary" href={localizedPath(lang, 'contact')}>{u.home.ctaContact}</a>
+      </div>
+    </div>
+    <img class="hero__mark" src="/images/mierco-mark.svg" alt="" width="260" height="260" />
+  </section>
+
+  <section class="section container" aria-labelledby="now-title">
+    <h2 id="now-title">{u.home.nowTitle}</h2>
+    <ul class="grid">
+      {
+        d.home.now.map((item) => (
+          <li class="card" data-reveal>
+            <h3>{item.title}</h3>
+            <p class="muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="featured-title">
+    <h2 id="featured-title">{u.home.featuredTitle}</h2>
+    <article class="card featured" data-reveal>
+      <div>
+        <p class="badge">{featured.status}</p>
+        <h3>{featured.title}</h3>
+        <p class="muted">{featured.description}</p>
+        <a class="btn btn-secondary" href={`${localizedPath(lang, 'projects')}#${featured.id}`}>{u.home.featuredLink}</a>
+      </div>
+      <img src={featured.gallery[0]?.src} alt={featured.gallery[0]?.alt} width="390" height="844" loading="lazy" decoding="async" />
+    </article>
+  </section>
+
+  <section class="section container" aria-labelledby="plans-title">
+    <h2 id="plans-title">{u.home.plansTitle}</h2>
+    <div class="grid-2">
+      <div class="card" data-reveal>
+        <h3>{u.home.plansStudy}</h3>
+        <p class="muted">{d.home.plans.study}</p>
+      </div>
+      <div class="card" data-reveal>
+        <h3>{u.home.plansCareer}</h3>
+        <p class="muted">{d.home.plans.career}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .hero h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .hero__mark {
+    width: clamp(160px, 22vw, 260px);
+    height: auto;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .featured img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: var(--space-6);
+    }
+
+    .hero__mark {
+      display: none;
+    }
+
+    .featured {
+      grid-template-columns: 1fr;
+    }
+
+    .featured img {
+      max-width: 220px;
+    }
+  }
+</style>

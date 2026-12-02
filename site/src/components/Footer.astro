@@ -1,0 +1,68 @@
+---
+import { data, fill, localizedPath, ui, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const u = ui(lang);
+const d = data(lang);
+const year = new Date().getFullYear();
+const links = d.contact.links.filter((l) => l.url && l.url !== '#');
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>{fill(u.footer.rights, { year, name: d.person.name })}</p>
+    <ul class="footer-links">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.url} rel="noopener noreferrer" target="_blank">
+              {l.label}
+              <span class="visually-hidden">{u.common.newTab}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li><a href={`${localizedPath(lang, 'contact')}#privacy`}>{u.footer.privacy}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 24px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    color: var(--text);
+  }
+</style>
