@@ -31,6 +31,12 @@ the sources you opened yourself.
    `site/server/config.example.php` and fill in the DSN, user, password and a long random `ip_salt`. Do it
    directly on the server, so the real password never touches the repository or an AI tool.
 
+**Setup status (2026-12-02):** hosting account and subdomain `24b031905.freedev.app` created (document
+root `htdocs`; the first attempt failed with "A DNS error occurred", the retry worked); SSL, MySQL database,
+table and server-side `config.php` done by me. The repository is public at
+https://github.com/lno-Mier/mierco-site (commit author email replaced with the GitHub noreply address
+before the first push, so no personal email is published).
+
 ## 3. Release procedure (every deployment)
 
 ```text
