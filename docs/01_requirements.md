@@ -215,7 +215,7 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-08 | Responsive header with accessible mobile menu | FR-11, NFR-01, AC-05 | Must | M | 1 | Done (v0.1.0) |
 | B-09 | Deploy the prototype to InfinityFree (HTTPS) | T8, Checkpoint 3 | Must | M | 1 | Done (release log, docs/06) |
 | B-10 | Contact form: client validation and translated messages | FR-08, AC-07 | Must | M | 1 (moved from 2) | Done (v0.1.0) |
-| B-11 | `contact.php` + MySQL: server validation, honeypot, rate limit, retention | FR-08, FR-13, NFR-05, AC-08 | Must | L | 2 | Implemented (v0.2.0); server tests TC-10…TC-12 run on the hosting |
+| B-11 | `contact.php` + MySQL: server validation, honeypot, rate limit, retention | FR-08, FR-13, NFR-05, AC-08 | Must | L | 2 | Done (TC-10…TC-12 pass on the hosting) |
 | B-12 | `.htaccess`: HTTPS redirect, security headers, 404 | NFR-05, FR-10, AC-12 | Must | S | 2 | Implemented; verified on the hosting by TC-13, TC-18 |
 | B-13 | Accessibility pass (axe, keyboard walkthrough, contrast) | NFR-03, AC-09, AC-10 | Must | M | 2 | Done (axe, keyboard, Lighthouse) |
 | B-14 | Translation review (self, Gemini, native-speaker check) | T5, NFR-09 | Must | M | 2 | Self-review and Gemini done; a Kazakh reader still has to confirm |
@@ -223,7 +223,7 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-16 | Agentic review (ChatGPT + Claude Code) and decision log | T7 | Must | M | 2 | Done |
 | B-17 | Performance pass (image sizes, font subsetting) | NFR-06 | Should | S | 2 | Done (Lighthouse performance 99–100) |
 | B-18 | Reveal animations with reduced-motion support | Brief "Enhancements" | Could | S | 1 (moved from 2) | Done (v0.1.0) |
-| B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | In progress: deployed, screenshots and PDFs made; reflection and form database still open |
+| B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | In progress: deployed, screenshots and PDFs made; reflection still open |
 | B-20 | Light theme toggle | — | Won't (this release) | M | — | Not planned |
 
 ## 10. Iteration plan

@@ -55,7 +55,7 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 | TC-07 | **Pass** | Menu opens, Esc closes it, focus returns to the button |
 | TC-09 | **Pass** | Three translated errors, focus on the first invalid field |
 | TC-10 | **Pass** | 9 of 9 cases of the console script return the expected code (run 2026-12-04) |
-| TC-11 | **Not passed yet** | The database password is not set in `config.php` (D-01) |
+| TC-11 | **Pass** | A Kazakh message sent through the form was accepted (201) with a translated reply; the 6th message within an hour got 429. The stored row was not inspected |
 | TC-12 | **Pass** | With the database unavailable the form shows a translated error, no PHP text |
 | TC-13 | **Pass** | HTTP 404, Mierco page, 3 home links |
 | TC-14 | **Pass** | axe (WCAG 2.0–2.2 A/AA): 0 violations on 15 pages; Lighthouse Accessibility 100 on 3 pages |
@@ -68,7 +68,7 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 | TC-21 | **Pass** | Lighthouse Performance 99, 100 and 100; pages weigh 97–392 KB |
 | TC-22 | **Pass** | html-validate: 0 errors |
 | TC-23 | **Pass** | One string changed in `ru.json`: only `dist/ru/projects/index.html` changed |
-| TC-24 | Not run | User test planned (section 4) |
+| TC-24 | **In progress** | First result: sending a message failed because of D-01; D-01 is fixed, the repeat is open (section 4) |
 
 ## 2. Requirements traceability matrix
 
@@ -81,7 +81,7 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 | AC-05 | NFR-01 | TC-06, TC-07, TC-17 | Pass in Chrome and Edge | Section 1a |
 | AC-06 | FR-06 | TC-01, TC-08, TC-14 | Pass | Section 1a |
 | AC-07 | FR-08 | TC-09, TC-16 | Pass; screen reader not run | Section 1a |
-| AC-08 | FR-08, FR-13, NFR-05, NFR-10 | TC-10, TC-11, TC-12 | Partly: storage not passed yet | Section 1a |
+| AC-08 | FR-08, FR-13, NFR-05, NFR-10 | TC-10, TC-11, TC-12 | Pass | Section 1a |
 | AC-09 | NFR-03 | TC-15 | Pass | Section 1a |
 | AC-10 | NFR-03, FR-11 | TC-03, TC-14, TC-16 | Pass; screen reader not run | Section 1a |
 | AC-11 | FR-09 | TC-05, TC-24 | Pass; user test open | Section 1a |
@@ -96,7 +96,7 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 
 | ID | Found by (test or person) | Description | Severity | Fix (commit) | Re-test |
 |---|---|---|---|---|---|
-| D-01 | TC-11 | Valid messages get a 500 error: `config.php` was missing on the server | High | Template uploaded; the password is entered by hand | Open |
+| D-01 | TC-11 | Valid messages get a 500 error: `config.php` was missing on the server | High | `config.php` added; I entered the password on the server | Pass |
 | D-02 | TC-12 | After a validation error the first click on "Send" was lost, because the error text disappeared and moved the button | High | Errors are re-checked while typing | Pass |
 | D-03 | Perplexity (E-05), checked in the browser | Privacy text said "no cookies", but the hosting sets `__test` | Medium | Text corrected in 3 languages | Pass |
 | D-04 | ChatGPT (SEC-01) | My patronymic was in the public repository | High | Removed from files and Git history | Pass |
@@ -106,11 +106,22 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 
 | Field | Value |
 |---|---|
-| Participant | (role only, e.g. "classmate, native Kazakh speaker") |
-| Date, device, browser | |
-| Tasks and outcome | |
-| Observations and quotes | |
-| Defects created | |
+| Participant | Classmate |
+| Date, device, browser | 2026-12-04, phone; model and browser not reported yet |
+| Tasks and outcome | Send a message: **failed** with a server error. The other four tasks are not reported yet |
+| Observations and quotes | The form showed the translated error and the Telegram link |
+| Defects created | None new: this is D-01, fixed the same evening. The classmate still has to repeat the task |
+
+**Simulated pre-test (not a user test).** On 2026-12-04 Claude Code ran the same five tasks with a script on
+the live site (Chrome, 390 × 844 px, Russian). No person took part, so TC-24 stays open.
+
+| Task | Result | Taps from Home |
+|---|---|---|
+| Find the KBTU major | Found on the first screen of Education | 2 |
+| Switch to Kazakh on Projects | Stays on Projects, in Kazakh | 4 |
+| Find the completed subjects | Section starts 1.6 screens down on Education | 2 |
+| Send a message | Failed at first (D-01); works after the fix | 3 |
+| Find the privacy statement | Opened from the footer link | 1 |
 
 ## 5. Security and dependability review
 

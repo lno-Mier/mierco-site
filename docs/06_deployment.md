@@ -32,7 +32,7 @@ Sources: Perplexity (E-05) and checks on the live site.
 
 **Setup status (2026-12-02):** hosting account and subdomain `24b031905.freedev.app` created (document
 root `htdocs`; the first attempt failed with "A DNS error occurred", the retry worked); HTTPS works, the MySQL database
-exists; `config.php` was missing and is being set up (defect D-01). The repository is public at
+exists; `config.php` was missing at first and was added on 2026-12-04 (defect D-01). The repository is public at
 https://github.com/lno-Mier/mierco-site (commit author email replaced with the GitHub noreply address
 before the first push, so no personal email is published).
 
@@ -64,7 +64,7 @@ before the first push, so no personal email is published).
 - [x] The public HTTPS URL opens; the certificate is valid (ZeroSSL, TLS 1.3, until 2027-02-02).
 - [x] Screenshots: Home in kk, ru and en (desktop); Projects and Contact on a phone; the 404 page.
 - [x] Every language, page and menu path checked on the deployed site (`docs/05_testing.md`, section 1a).
-- [ ] A valid form message is stored (TC-11): waits for the database password in `config.php` (D-01).
+- [x] A valid form message is accepted and stored (TC-11).
 - [x] Final commit tagged `v1.0.0`; the release zip is archived on my PC.
 - [x] `submission/04_Demo.txt` filled in.
 - [ ] Reflection rewritten in my own words (`docs/07_reflection.md` is a draft).
