@@ -223,7 +223,7 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-16 | Agentic review (ChatGPT + Claude Code) and decision log | T7 | Must | M | 2 | Done |
 | B-17 | Performance pass (image sizes, font subsetting) | NFR-06 | Should | S | 2 | Done (Lighthouse performance 99–100) |
 | B-18 | Reveal animations with reduced-motion support | Brief "Enhancements" | Could | S | 1 (moved from 2) | Done (v0.1.0) |
-| B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | In progress: deployed, screenshots and PDFs made; reflection still open |
+| B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | In progress: deployed, screenshots and PDFs made; reflection written; final submission still open |
 | B-20 | Light theme toggle | — | Won't (this release) | M | — | Not planned |
 
 ## 10. Iteration plan

@@ -67,4 +67,4 @@ before the first push, so no personal email is published).
 - [x] A valid form message is accepted and stored (TC-11).
 - [x] Final commit tagged `v1.0.0`; the release zip is archived on my PC.
 - [x] `submission/04_Demo.txt` filled in.
-- [ ] Reflection rewritten in my own words (`docs/07_reflection.md` is a draft).
+- [x] Reflection written (`docs/07_reflection.md`, 567 words).
