@@ -39,7 +39,7 @@ refactoring and review.
 ## 3. Agentic code review: decisions
 
 Reviewer: ChatGPT (E-10). Claude Code checked each finding in the code or on the live site and drafted the
-decisions.
+decisions. I read and confirmed them.
 
 | # | Finding | Decision | Reason | Evidence |
 |---|---|---|---|---|

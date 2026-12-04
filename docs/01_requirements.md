@@ -219,7 +219,7 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | B-12 | `.htaccess`: HTTPS redirect, security headers, 404 | NFR-05, FR-10, AC-12 | Must | S | 2 | Implemented; verified on the hosting by TC-13, TC-18 |
 | B-13 | Accessibility pass (axe, keyboard walkthrough, contrast) | NFR-03, AC-09, AC-10 | Must | M | 2 | Done (axe, keyboard, Lighthouse) |
 | B-14 | Translation review (self, Gemini, native-speaker check) | T5, NFR-09 | Must | M | 2 | Self-review and Gemini done; a Kazakh reader still has to confirm |
-| B-15 | Execute ≥ 12 tests, traceability matrix, user test with another person | T6 | Must | L | 2 | Tests and matrix done; user test still open |
+| B-15 | Execute ≥ 12 tests, traceability matrix, user test with another person | T6 | Must | L | 2 | Tests and matrix done; user test partly reported |
 | B-16 | Agentic review (ChatGPT + Claude Code) and decision log | T7 | Must | M | 2 | Done |
 | B-17 | Performance pass (image sizes, font subsetting) | NFR-06 | Should | S | 2 | Done (Lighthouse performance 99–100) |
 | B-18 | Reveal animations with reduced-motion support | Brief "Enhancements" | Could | S | 1 (moved from 2) | Done (v0.1.0) |

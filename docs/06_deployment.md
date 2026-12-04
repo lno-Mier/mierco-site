@@ -58,6 +58,7 @@ before the first push, so no personal email is published).
 |---|---|---|---|---|
 | v0.1.0 (prototype) | 2026-12-02 | `82add35` | https://24b031905.freedev.app | First deployment |
 | v1.0.0 (final) | 2026-12-04 | tag `v1.0.0` | https://24b031905.freedev.app | Hosting adds a browser check and the `__test` cookie |
+| v1.0.1 (submission) | 2026-12-04 | tag `v1.0.1` | https://24b031905.freedev.app | Same website as v1.0.0; final documents |
 
 ## 5. Launch evidence checklist
 
@@ -65,6 +66,6 @@ before the first push, so no personal email is published).
 - [x] Screenshots: Home in kk, ru and en (desktop); Projects and Contact on a phone; the 404 page.
 - [x] Every language, page and menu path checked on the deployed site (`docs/05_testing.md`, section 1a).
 - [x] A valid form message is accepted and stored (TC-11).
-- [x] Final commit tagged `v1.0.0`; the release zip is archived on my PC.
+- [x] Final commit tagged `v1.0.1`; the release zip is archived on my PC.
 - [x] `submission/04_Demo.txt` filled in.
 - [x] Reflection written (`docs/07_reflection.md`, 567 words).

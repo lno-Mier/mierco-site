@@ -7,27 +7,27 @@ Version 1.0, 2026-12-02. The only source of personal facts is the owner question
 
 ## 1. Content inventory (three languages)
 
-Status values: `pending` (waiting for the owner's answer), `draft` (written and checked with Gemini; my final read-through is open), `reviewed`
+Status values: `pending` (waiting for the owner's answer), `draft` (written and checked with Gemini; my read-through is open), `reviewed`
 (checked by me), `final` (checked by me and by a second reader or tool).
 
 | ID | Page / section | Item | KK | RU | EN | Source | Owner |
 |---|---|---|---|---|---|---|---|
-| CI-01 | Home | Name, one-line introduction, skills | draft | draft | draft | Questionnaire §1 (2026-12-02) | Mansur Murat |
-| CI-02 | Home | KBTU program line (school, year) | draft | draft | draft | Questionnaire §2 | Mansur Murat |
-| CI-03 | Home | "Now" (current focus): Unreal Engine, freelance, Mierco Clips | draft | draft | draft | Questionnaire §4, §5, §6 (combined, no new facts) | Mansur Murat |
-| CI-04 | Home | Future study and career plans | draft | draft | draft | Questionnaire §8 | Mansur Murat |
-| CI-05 | Education | KBTU: school, **major**, year | draft | draft | draft | Questionnaire §2 (major given on 2026-12-04) | Mansur Murat |
-| CI-06 | Education | Previous high school: Specialized Lyceum No. 178, Almaty, 2024, informatics and mathematics | draft | draft | draft | Questionnaire §3 | Mansur Murat |
-| CI-07 | Education | 5 subjects (semesters 1, 3, 4, 4, 5) + descriptions | draft | draft | draft | Questionnaire §4; one general course sentence added for Linear Algebra | Mansur Murat |
-| CI-08 | Projects | *Mierco Clips* case study text (status: idea and concept, development not started) | draft | draft | draft | Questionnaire §5 + design sessions with Claude (2026-11-27 – 2026-12-01) | Mansur Murat |
+| CI-01 | Home | Name, one-line introduction, skills | final | draft | draft | Questionnaire §1 (2026-12-02) | Mansur Murat |
+| CI-02 | Home | KBTU program line (school, year) | final | draft | draft | Questionnaire §2 | Mansur Murat |
+| CI-03 | Home | "Now" (current focus): Unreal Engine, freelance, Mierco Clips | final | draft | draft | Questionnaire §4, §5, §6 (combined, no new facts) | Mansur Murat |
+| CI-04 | Home | Future study and career plans | final | draft | draft | Questionnaire §8 | Mansur Murat |
+| CI-05 | Education | KBTU: school, **major**, year | final | draft | draft | Questionnaire §2 (major given on 2026-12-04) | Mansur Murat |
+| CI-06 | Education | Previous high school: Specialized Lyceum No. 178, Almaty, 2024, informatics and mathematics | final | draft | draft | Questionnaire §3 | Mansur Murat |
+| CI-07 | Education | 5 subjects (semesters 1, 3, 4, 4, 5) + descriptions | final | draft | draft | Questionnaire §4; one general course sentence added for Linear Algebra | Mansur Murat |
+| CI-08 | Projects | *Mierco Clips* case study text (status: idea and concept, development not started) | final | draft | draft | Questionnaire §5 + design sessions with Claude (2026-11-27 – 2026-12-01) | Mansur Murat |
 | CI-09 | Projects | *Mierco Clips* logo and 5 interface screens (WebP) | n/a | n/a | n/a | Own design made on the Claude Design canvas; rendered to images locally on 2026-12-02 | Mansur Murat |
-| CI-10 | Projects | luxhanters (freelance, delivered), Bring Trip Home (concept), consulting company website (9th grade) | draft | draft | draft | Questionnaire §5 | Mansur Murat |
-| CI-11 | Activities | Hobbies: game development, photography, tours of Almaty | draft | draft | draft | Questionnaire §1, §6 | Mansur Murat |
-| CI-12 | Activities | Achievements: robotics tournaments in 6th grade | draft | draft | draft | Questionnaire §7 (text only, no certificate scans) | Mansur Murat |
-| CI-13 | Activities | Extracurricular: school events, freelance | draft | draft | draft | Questionnaire §7, §1 | Mansur Murat |
+| CI-10 | Projects | luxhanters (freelance, delivered), Bring Trip Home (concept), consulting company website (9th grade) | final | draft | draft | Questionnaire §5 | Mansur Murat |
+| CI-11 | Activities | Hobbies: game development, photography, tours of Almaty | final | draft | draft | Questionnaire §1, §6 | Mansur Murat |
+| CI-12 | Activities | Achievements: robotics tournaments in 6th grade | final | draft | draft | Questionnaire §7 (text only, no certificate scans) | Mansur Murat |
+| CI-13 | Activities | Extracurricular: school events, freelance | final | draft | draft | Questionnaire §7, §1 | Mansur Murat |
 | CI-14 | Contact | Professional links: GitHub (lno-Mier), Telegram (@mierco); no LinkedIn | n/a | n/a | n/a | Questionnaire §9 | Mansur Murat |
-| CI-15 | Contact | Privacy statement | draft | draft | draft | Written by me (this document §4) | Mansur Murat |
-| CI-16 | All | UI strings: navigation, buttons, labels, validation, metadata, 404 | draft | draft | draft | Written by me, checked with Gemini | Mansur Murat |
+| CI-15 | Contact | Privacy statement | final | draft | draft | Written by me (this document §4) | Mansur Murat |
+| CI-16 | All | UI strings: navigation, buttons, labels, validation, metadata, 404 | final | draft | draft | Written by me, checked with Gemini | Mansur Murat |
 | CI-17 | All | Logo "Mierco" (wordmark + sliced play icon) | n/a | n/a | n/a | Own design (Claude Design canvas, 2026-12-01) | Mansur Murat |
 | CI-18 | All | Profile photo (optional) | n/a | n/a | n/a | Questionnaire §10, only a photo of me taken by me or with the photographer's permission | Mansur Murat |
 | CI-19 | All | Fonts Nunito and Fredoka | n/a | n/a | n/a | Fontsource / Google Fonts | SIL Open Font License 1.1 |

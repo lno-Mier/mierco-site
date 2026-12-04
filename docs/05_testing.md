@@ -68,7 +68,7 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 | TC-21 | **Pass** | Lighthouse Performance 99, 100 and 100; pages weigh 97–392 KB |
 | TC-22 | **Pass** | html-validate: 0 errors |
 | TC-23 | **Pass** | One string changed in `ru.json`: only `dist/ru/projects/index.html` changed |
-| TC-24 | **In progress** | First result: sending a message failed because of D-01; D-01 is fixed, the repeat is open (section 4) |
+| TC-24 | **In progress** | Sending a message failed at first (D-01) and worked after the fix; four tasks are not reported (section 4) |
 
 ## 2. Requirements traceability matrix
 
@@ -107,10 +107,10 @@ Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the li
 | Field | Value |
 |---|---|
 | Participant | Classmate |
-| Date, device, browser | 2026-12-04, phone; model and browser not reported yet |
-| Tasks and outcome | Send a message: **failed** with a server error. The other four tasks are not reported yet |
+| Date, device, browser | 2026-12-04, phone; model and browser not reported |
+| Tasks and outcome | Send a message: failed with a server error, then **worked** after the fix. The other four tasks are not reported |
 | Observations and quotes | The form showed the translated error and the Telegram link |
-| Defects created | None new: this is D-01, fixed the same evening. The classmate still has to repeat the task |
+| Defects created | None new: this is D-01, fixed the same evening; the classmate then sent the form |
 
 **Simulated pre-test (not a user test).** On 2026-12-04 Claude Code ran the same five tasks with a script on
 the live site (Chrome, 390 × 844 px, Russian). No person took part, so TC-24 stays open.
