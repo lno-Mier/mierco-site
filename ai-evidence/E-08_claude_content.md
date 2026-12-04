@@ -41,7 +41,7 @@ of the site here)"). The full message is in the session transcript.
 |---|---|
 | The KBTU major (educational program) is missing from my answers, but the brief requires it | Left as `TODO` in three languages and asked me; `npm run check:release` will block deployment until it is filled |
 | My answers included my personal email | Not published (contact form + Telegram) and not committed; recorded in T2 |
-| One answer contained a private study detail | Left out of the site; only the lesson learned is published |
+| One answer contained a private study detail | Left out of the site; only the lesson learned ("studies must never be neglected") is published |
 | Course content for Linear Algebra was not in my answers | One general sentence ("matrices, vectors and systems of linear equations") added; it is true of any linear algebra course |
 | Technologies for luxhanters and the consulting site are unknown | Not shown (no invented stack) |
 | *Mierco Clips* is not started | The status says "Idea / concept — development not started"; the technologies are labelled "planned" |

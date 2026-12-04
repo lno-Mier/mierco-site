@@ -9,9 +9,9 @@ vertical shorts.
 | Item | Value |
 |---|---|
 | Owner | Mansur Murat (KBTU) |
-| Public URL | `https://24b031905.freedev.app` *(planned InfinityFree subdomain, confirm after registration)* |
+| Public URL | `https://24b031905.freedev.app` |
 | Hosting | InfinityFree free hosting (Apache + PHP + MySQL), HTTPS |
-| Status | Iteration 1: v0.1.0 builds locally (17 pages, 3 languages); real content and deployment next |
+| Status | v1.0.0: 17 pages in 3 languages, deployed on InfinityFree |
 | Deadline | 2026-12-06 23:59:59 |
 
 ## Repository map

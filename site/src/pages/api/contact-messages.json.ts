@@ -1,13 +1,17 @@
 // Build-time endpoint → dist/api/contact-messages.json.
 // contact.php reads it to answer browsers without JavaScript in their language, so the PHP code does not
 // duplicate any translated text (AC-13).
-import { languages, ui } from '../../i18n/utils';
+import { data, languages, ui } from '../../i18n/utils';
 
 export function GET() {
   const messages = Object.fromEntries(
     languages.map((lang) => {
       const c = ui(lang).contact;
-      return [lang, { title: c.formTitle, back: c.back, result: c.result }];
+      const telegram = data(lang).contact.links.find((l) => l.url.startsWith('https://t.me/'));
+      return [
+        lang,
+        { title: c.formTitle, back: c.back, result: c.result, alternative: c.alternative, altUrl: telegram?.url ?? '' },
+      ];
     }),
   );
   return new Response(JSON.stringify(messages), {

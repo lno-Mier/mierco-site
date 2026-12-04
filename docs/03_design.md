@@ -188,7 +188,7 @@ the success path and the failure path. Use cases are in `docs/diagrams/use-cases
 
 | Component | Version | Use | Licence | Where |
 |---|---|---|---|---|
-| Astro | latest 5.x/6.x stable at build time | Static site generator (dev dependency; nothing shipped at runtime) | MIT | `site/package.json` |
+| Astro | 7.x (see `site/package.json`) | Static site generator (dev dependency; nothing shipped at runtime) | MIT | `site/package.json` |
 | @fontsource-variable/nunito | latest | Self-hosted text font | SIL OFL 1.1 | `site/package.json` |
 | @fontsource/fredoka | latest | Logo font (600 weight, Latin subset) | SIL OFL 1.1 | `site/package.json` |
 | Menu and close icons | — | Own inline SVG (three lines / a cross), no icon library | — (own work) | `site/src/components/Header.astro` |

@@ -143,6 +143,6 @@
       { "label": "GitHub", "handle": "lno-Mier", "url": "https://github.com/lno-Mier" },
       { "label": "Telegram", "handle": "@mierco", "url": "https://t.me/mierco" }
     ],
-    "privacy": "This website does not use cookies, analytics or tracking. If you send a message through the contact form, I receive your name, email address, message and the language of the page. To limit spam, the server also stores a one-way hash of your IP address, not the address itself. I use this data only to reply to you. Messages are stored on my hosting provider's database (InfinityFree) and deleted after 90 days at the latest. You can ask me to delete your message earlier. Your language choice is saved only in your own browser."
+    "privacy": "This website does not use analytics or tracking. The hosting provider sets one technical cookie (__test) to tell real browsers from bots. If you send a message through the contact form, I receive your name, email address, message and the language of the page. To limit spam, the server also stores a one-way hash of your IP address, not the address itself. I use this data only to reply to you. Messages are stored on my hosting provider's database (InfinityFree) and kept for 90 days: older messages are deleted automatically when a new message is sent. You can ask me to delete your message earlier. Your language choice is saved only in your own browser."
   }
 }

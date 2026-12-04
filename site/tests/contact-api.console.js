@@ -10,7 +10,7 @@
     fetch(url, { method: 'POST', headers: { 'Content-Type': type, Accept: 'application/json' }, body });
 
   const cases = [
-    ['GET is rejected', () => fetch(url), 405, 'method'],
+    ['GET is rejected', () => fetch(url, { headers: { Accept: 'application/json' } }), 405, 'method'],
     ['Body is not JSON', () => post('not json'), 400, 'validation'],
     ['Missing fields', () => post(JSON.stringify({ lang: 'en' })), 422, 'validation'],
     ['Invalid email', () => post(JSON.stringify({ ...valid, email: 'mansur@' })), 422, 'validation'],

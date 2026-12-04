@@ -142,7 +142,7 @@ profile between meetings.
 judge my practical experience.
 
 - **AC-06.** *Given* the Projects page, *when* I view a project card, *then* it shows the title, my role,
-  technologies and status; external links have `rel="noopener noreferrer"`; *Mierco Clips* shows mockup
+  technologies (when known) and status; external links have `rel="noopener noreferrer"`; *Mierco Clips* shows mockup
   images with meaningful alt text.
 
 **US-05.** As a **visitor who wants to get in touch**, I want a contact form that tells me what is wrong,

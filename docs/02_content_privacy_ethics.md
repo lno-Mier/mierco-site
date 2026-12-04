@@ -16,7 +16,7 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 | CI-02 | Home | KBTU program line (school, year) | draft | draft | draft | Questionnaire §2 | Mansur Murat |
 | CI-03 | Home | "Now" (current focus): Unreal Engine, freelance, Mierco Clips | draft | draft | draft | Questionnaire §4, §5, §6 (combined, no new facts) | Mansur Murat |
 | CI-04 | Home | Future study and career plans | draft | draft | draft | Questionnaire §8 | Mansur Murat |
-| CI-05 | Education | KBTU: school, **major**, year | draft (major **pending**) | draft (major **pending**) | draft (major **pending**) | Questionnaire §2: the major was not given yet | Mansur Murat |
+| CI-05 | Education | KBTU: school, **major**, year | draft | draft | draft | Questionnaire §2 (major given on 2026-12-04) | Mansur Murat |
 | CI-06 | Education | Previous high school: Specialized Lyceum No. 178, Almaty, 2024, informatics and mathematics | draft | draft | draft | Questionnaire §3 | Mansur Murat |
 | CI-07 | Education | 5 subjects (semesters 1, 3, 4, 4, 5) + descriptions | draft | draft | draft | Questionnaire §4; one general course sentence added for Linear Algebra | Mansur Murat |
 | CI-08 | Projects | *Mierco Clips* case study text (status: idea and concept, development not started) | draft | draft | draft | Questionnaire §5 + design sessions with Claude (2026-11-27 – 2026-12-01) | Mansur Murat |
@@ -80,15 +80,16 @@ Status values: `pending` (waiting for the owner's answer), `draft` (written, not
 ## 4. Contact method and privacy statement
 
 **Contact method.** Visitors contact me through the form on the Contact page or through my professional
-profiles (GitHub, LinkedIn, Telegram username). My phone number and personal email are not shown.
+profiles (GitHub, Telegram username). My phone number and personal email are not shown.
 
 **Privacy statement (English source text; translated into Kazakh and Russian on the site):**
 
-> This website does not use cookies, analytics or tracking. If you send a message through the contact form,
+> This website does not use analytics or tracking. The hosting provider sets one technical cookie (`__test`)
+> to tell real browsers from bots. If you send a message through the contact form,
 > I receive your name, email address, message and the language of the page. To limit spam, the server also
 > stores a one-way hash of your IP address, not the address itself. I use this data only to reply to you.
-> Messages are stored on my hosting provider's database (InfinityFree) and deleted after 90 days at the
-> latest. You can ask me to delete your message earlier by writing to me. Your language choice is saved
+> Messages are stored on my hosting provider's database (InfinityFree) and kept for 90 days: older messages
+> are deleted automatically when a new message is sent. You can ask me to delete your message earlier by writing to me. Your language choice is saved
 > only in your own browser (localStorage).
 
 ---

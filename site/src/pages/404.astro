@@ -7,7 +7,7 @@ import { languages, ui } from '../i18n/utils';
 
 <MinimalLayout title={`404 — ${ui('en').notFound.title}`} description={ui('en').notFound.text} noindex>
   <div class="not-found">
-    <Logo href="/" label={ui('en').logo.home} size="lg" />
+    <header><Logo href="/" label={ui('en').logo.home} size="lg" /></header>
     <p class="code" aria-hidden="true">404</p>
     <h1>
       {languages.map((l, i) => <span lang={l}>{ui(l).notFound.title}{i < languages.length - 1 ? ' · ' : ''}</span>)}

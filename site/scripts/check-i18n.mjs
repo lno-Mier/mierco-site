@@ -69,7 +69,7 @@ if (existsSync(dist)) {
   }
   console.log(`Checked ${pages} HTML files in dist/.`);
 } else {
-  warnings.push('dist/ not found: run "npm run build" to check the generated pages');
+  (release ? errors : warnings).push('dist/ not found: run "npm run build" to check the generated pages');
 }
 
 for (const w of warnings) console.warn(`warning  ${w}`);

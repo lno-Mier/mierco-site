@@ -61,6 +61,9 @@ function finish(int $status, ?string $error): void
     $text = $m['result'][$error ?? 'ok'] ?? ($error === null ? 'OK' : 'Error');
     $title = $m['title'] ?? 'Contact';
     $back = $m['back'] ?? 'Back';
+    $altUrl = $error === null ? '' : (string) ($m['altUrl'] ?? '');
+    $alternative = $altUrl === '' ? '' : '<p>' . h((string) ($m['alternative'] ?? '')) . ' <a href="' . h($altUrl) . '">'
+        . h((string) preg_replace('~^https://~', '', $altUrl)) . '</a></p>';   // AC-08
 
     header('Content-Type: text/html; charset=utf-8');
     echo '<!DOCTYPE html><html lang="' . h($lang) . '"><head><meta charset="utf-8">'
@@ -69,7 +72,7 @@ function finish(int $status, ?string $error): void
         . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;'
         . 'background:#0e0f12;color:#f2f3f5;font:18px/1.6 system-ui,sans-serif}main{max-width:34rem}'
         . 'a{color:#c6f432}</style></head><body><main><h1>' . h($title) . '</h1><p>' . h($text) . '</p>'
-        . '<p><a href="/' . h($lang) . '/contact/">' . h($back) . '</a></p></main></body></html>';
+        . $alternative . '<p><a href="/' . h($lang) . '/contact/">' . h($back) . '</a></p></main></body></html>';
     exit;
 }
 
@@ -157,6 +160,10 @@ try {
     $ipHash = hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $config['ip_salt']);
     $now = time();
 
+    // Retention (FR-13): runs before the rate limit, so a rejected message also cleans up old rows.
+    $purge = $pdo->prepare('DELETE FROM contact_messages WHERE created_at < ?');
+    $purge->execute([gmdate('Y-m-d H:i:s', $now - RETENTION_DAYS * 86400)]);
+
     $count = $pdo->prepare('SELECT COUNT(*) FROM contact_messages WHERE ip_hash = ? AND created_at > ?');
     $count->execute([$ipHash, gmdate('Y-m-d H:i:s', $now - 3600)]);
     if ((int) $count->fetchColumn() >= PER_IP_PER_HOUR) {
@@ -173,10 +180,6 @@ try {
         'INSERT INTO contact_messages (created_at, lang, name, email, message, ip_hash) VALUES (?, ?, ?, ?, ?, ?)'
     );
     $insert->execute([gmdate('Y-m-d H:i:s', $now), $lang, $name, $email, $message, $ipHash]);
-
-    // Retention (FR-13): delete messages older than 90 days on every successful insert.
-    $purge = $pdo->prepare('DELETE FROM contact_messages WHERE created_at < ?');
-    $purge->execute([gmdate('Y-m-d H:i:s', $now - RETENTION_DAYS * 86400)]);
 } catch (Throwable $e) {
     error_log('contact.php: ' . $e->getMessage());
     finish(500, 'server');
