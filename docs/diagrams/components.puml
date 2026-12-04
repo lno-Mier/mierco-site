@@ -2,23 +2,25 @@
 title Mierco personal website — component diagram
 skinparam componentStyle rectangle
 skinparam shadowing false
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 35
 
 actor Visitor
 actor "Owner (Mansur)" as Owner
 
 package "Repository — build time (local PC)" {
-  component "Content JSON\nsrc/content/{kk,ru,en}.json" as Content
+  component "Content JSON\nsrc/data/{kk,ru,en}.json" as Content
   component "UI strings JSON\nsrc/i18n/{kk,ru,en}.json" as Strings
   component "i18n helpers\nsrc/i18n/utils.ts" as Utils
   component "Pages\nsrc/pages/[lang]/*.astro\nsrc/pages/index.astro, 404.astro" as Pages
 
   package "Astro components" {
     component BaseLayout
-    component Header
+    component "Header" as HeaderC
     component Logo
-    component Nav
     component LanguageSwitcher
-    component Footer
+    component "Footer" as FooterC
     component ProjectCard
     component SubjectList
     component ContactForm
@@ -32,12 +34,11 @@ Pages --> Content
 Pages --> ProjectCard
 Pages --> SubjectList
 Pages --> ContactForm
-BaseLayout --> Header
-BaseLayout --> Footer
-Header --> Logo
-Header --> Nav
-Header --> LanguageSwitcher
-Nav --> Utils
+BaseLayout --> HeaderC
+BaseLayout --> FooterC
+HeaderC --> Logo
+HeaderC --> LanguageSwitcher
+HeaderC --> Utils
 LanguageSwitcher --> Utils
 ContactForm --> Utils
 Utils --> Strings

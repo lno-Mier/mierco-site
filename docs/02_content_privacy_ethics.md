@@ -7,7 +7,7 @@ Version 1.0, 2026-12-02. The only source of personal facts is the owner question
 
 ## 1. Content inventory (three languages)
 
-Status values: `pending` (waiting for the owner's answer), `draft` (written, not reviewed), `reviewed`
+Status values: `pending` (waiting for the owner's answer), `draft` (written and checked with Gemini; my final read-through is open), `reviewed`
 (checked by me), `final` (checked by me and by a second reader or tool).
 
 | ID | Page / section | Item | KK | RU | EN | Source | Owner |

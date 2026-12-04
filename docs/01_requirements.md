@@ -206,24 +206,24 @@ Priority uses MoSCoW. Estimates: S < 1 h, M 1–3 h, L > 3 h.
 | ID | Backlog item | Covers | Priority | Est. | Iteration | Status |
 |---|---|---|---|---|---|---|
 | B-01 | Requirements baseline, risks, backlog | T1 | Must | M | 1 | Done |
-| B-02 | Content inventory, data classification, ethics assessment, questionnaire | T2, FR-03…07 | Must | M | 1 | Done (questionnaire waiting for answers) |
+| B-02 | Content inventory, data classification, ethics assessment, questionnaire | T2, FR-03…07 | Must | M | 1 | Done |
 | B-03 | Sitemap, wireframes, UML, architecture, design decisions | T3 | Must | M | 1 | Done |
 | B-04 | First version generated with an AI coding assistant (Claude Code) from the requirements and design | T4 | Must | M | 1 | Done (v0.1.0, commit `921e181`) |
-| B-05 | Review and refactor the first version: components, i18n JSON, tokens, remove unused code | NFR-07, AC-13 | Must | L | 1 | To do |
-| B-06 | Fill real content in three languages from the questionnaire | FR-01…07, T5 | Must | L | 1 | Done except the KBTU major (asked on 2026-12-02) |
+| B-05 | Review and refactor the first version: components, i18n JSON, tokens, remove unused code | NFR-07, AC-13 | Must | L | 1 | Done |
+| B-06 | Fill real content in three languages from the questionnaire | FR-01…07, T5 | Must | L | 1 | Done |
 | B-07 | Language switcher keeps the current page; root redirect; hreflang | FR-02, FR-12, AC-03, AC-04 | Must | M | 1 | Done (v0.1.0) |
 | B-08 | Responsive header with accessible mobile menu | FR-11, NFR-01, AC-05 | Must | M | 1 | Done (v0.1.0) |
-| B-09 | Deploy the prototype to InfinityFree (HTTPS) | T8, Checkpoint 3 | Must | M | 1 | To do |
+| B-09 | Deploy the prototype to InfinityFree (HTTPS) | T8, Checkpoint 3 | Must | M | 1 | Done (release log, docs/06) |
 | B-10 | Contact form: client validation and translated messages | FR-08, AC-07 | Must | M | 1 (moved from 2) | Done (v0.1.0) |
 | B-11 | `contact.php` + MySQL: server validation, honeypot, rate limit, retention | FR-08, FR-13, NFR-05, AC-08 | Must | L | 2 | Implemented (v0.2.0); server tests TC-10…TC-12 run on the hosting |
 | B-12 | `.htaccess`: HTTPS redirect, security headers, 404 | NFR-05, FR-10, AC-12 | Must | S | 2 | Implemented; verified on the hosting by TC-13, TC-18 |
-| B-13 | Accessibility pass (axe, keyboard walkthrough, contrast) | NFR-03, AC-09, AC-10 | Must | M | 2 | To do |
-| B-14 | Translation review (self, Gemini, native-speaker check) | T5, NFR-09 | Must | M | 2 | To do |
-| B-15 | Execute ≥ 12 tests, traceability matrix, user test with another person | T6 | Must | L | 2 | To do |
-| B-16 | Agentic review (ChatGPT + Claude Code) and decision log | T7 | Must | M | 2 | To do |
-| B-17 | Performance pass (image sizes, font subsetting) | NFR-06 | Should | S | 2 | To do |
+| B-13 | Accessibility pass (axe, keyboard walkthrough, contrast) | NFR-03, AC-09, AC-10 | Must | M | 2 | Done (axe, keyboard, Lighthouse) |
+| B-14 | Translation review (self, Gemini, native-speaker check) | T5, NFR-09 | Must | M | 2 | Self-review and Gemini done; a Kazakh reader still has to confirm |
+| B-15 | Execute ≥ 12 tests, traceability matrix, user test with another person | T6 | Must | L | 2 | Tests and matrix done; user test still open |
+| B-16 | Agentic review (ChatGPT + Claude Code) and decision log | T7 | Must | M | 2 | Done |
+| B-17 | Performance pass (image sizes, font subsetting) | NFR-06 | Should | S | 2 | Done (Lighthouse performance 99–100) |
 | B-18 | Reveal animations with reduced-motion support | Brief "Enhancements" | Could | S | 1 (moved from 2) | Done (v0.1.0) |
-| B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | To do |
+| B-19 | Final deployment, release tag, screenshots, reflection, report PDFs | T8 | Must | L | 2 | In progress: deployed, screenshots and PDFs made; reflection and form database still open |
 | B-20 | Light theme toggle | — | Won't (this release) | M | — | Not planned |
 
 ## 10. Iteration plan
@@ -254,3 +254,5 @@ requirement ID.
 | 1.1 | 2026-12-02 | The first version is generated with Claude Code instead of Bolt.new (B-04) | My decision: avoid free-token limits and keep the whole workflow in one repository with full history; Bolt.new is not used |
 | 1.1 | 2026-12-02 | NFR-01: the mobile menu breakpoint is 900 px instead of 768 px | Five navigation links plus the language switcher do not fit in one row between 768 and 900 px (found while checking v0.1.0) |
 | 1.1 | 2026-12-02 | B-10 (client validation) and B-18 (animations) moved to iteration 1 | They were delivered with the first version |
+| 1.2 | 2026-12-04 | AC-06: technologies are shown when known | Two older projects have no recorded technologies, and inventing them is not allowed (ChatGPT REQ-02) |
+| 1.2 | 2026-12-04 | Privacy text names the hosting cookie and the real deletion rule | Findings from Perplexity and ChatGPT |

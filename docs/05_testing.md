@@ -1,6 +1,6 @@
 # T6. Testing, security and quality
 
-Version 1.0 (plan), 2026-12-02. Results are filled in during iteration 2. Every acceptance criterion maps to
+Version 1.1, 2026-12-04. Results are in section 1a. Every acceptance criterion maps to
 at least one test.
 
 Environments:
@@ -34,40 +34,73 @@ Browsers: Chrome, Firefox and Edge (latest) on Windows; Chrome on Android; Safar
 | TC-16 | Accessibility | Screen-reader spot check | NVDA (Windows) on Home and Contact | Landmarks announced; image alts meaningful; form errors announced | Manual | LOCAL |
 | TC-17 | Compatibility | Cross-browser | Home, Projects and Contact in Chrome, Firefox, Edge, Chrome Android, Safari iOS | Same layout and behaviour; no console errors | Manual | DEPLOYED |
 | TC-18 | Security | HTTPS and headers | Open `http://…` ; `curl -I https://…`; check DevTools Security tab | Redirect to HTTPS; valid certificate; no mixed content; CSP, nosniff, Referrer-Policy present | Manual + curl | DEPLOYED |
-| TC-19 | Security | No secrets in the repository | `git grep -nE "password|passwd|secret|DB_PASS"` and a check of `.gitignore` | Only placeholders in `config.example.php`; `config.php` not tracked | Automated | LOCAL |
+| TC-19 | Security | No secrets in the repository | `git grep -nE "password\|passwd\|secret\|DB_PASS"` and a check of `.gitignore` | Only placeholders in `config.example.php`; `config.php` not tracked | Automated | LOCAL |
 | TC-20 | Encoding | Kazakh letters render | Open `/kk/` on desktop and phone; look for ә ғ қ ң ө ұ ү һ і | All letters render in Nunito with no fallback boxes | Manual + screenshot | DEPLOYED |
 | TC-21 | Performance | Lighthouse performance | Lighthouse mobile on `/en/` and `/kk/projects/` | Performance ≥ 90; page weight ≤ 1 MB | Automated tool | DEPLOYED |
 | TC-22 | Quality | HTML validity | `npm run validate` | 0 errors | Automated | LOCAL |
 | TC-23 | Maintainability | Content separation | Change one string in `ru.json`, rebuild, diff `dist/` | Only `dist/ru/**` files change | Manual | LOCAL |
 | TC-24 | Usability | User test with another person | A classmate does 5 tasks (find the KBTU major, switch to Kazakh on Projects, find a subject description, send a message, find the privacy statement) on a phone; think aloud | Tasks completed; problems recorded as defects | Manual (user test) | DEPLOYED |
 
+## 1a. Results (deployed v1.0.0, 2026-12-04)
+
+Run with Chrome (Puppeteer), Edge, Lighthouse 13.7.0 and axe-core against the live site, unless noted.
+
+| ID | Result | Evidence |
+|---|---|---|
+| TC-01, TC-08 | **Pass** | 35 links, 0 broken (linkinator); 30 live assets and links return 200 |
+| TC-02 | **Pass** | 15 of 15 language switches keep the same page and set the right `lang` |
+| TC-03, TC-05 | **Pass** | `check:release`: same keys in 3 languages, 0 `TODO` |
+| TC-04 | **Pass** | kk-KZ → `/kk/`, ru-RU → `/ru/`, de-DE → `/en/`. The no-JS variant was not run |
+| TC-06 | **Pass** | 15 pages × 320, 375, 768, 1280 px: no horizontal scroll |
+| TC-07 | **Pass** | Menu opens, Esc closes it, focus returns to the button |
+| TC-09 | **Pass** | Three translated errors, focus on the first invalid field |
+| TC-10 | **Pass** | 9 of 9 cases of the console script return the expected code (run 2026-12-04) |
+| TC-11 | **Not passed yet** | The database password is not set in `config.php` (D-01) |
+| TC-12 | **Pass** | With the database unavailable the form shows a translated error, no PHP text |
+| TC-13 | **Pass** | HTTP 404, Mierco page, 3 home links |
+| TC-14 | **Pass** | axe (WCAG 2.0–2.2 A/AA): 0 violations on 15 pages; Lighthouse Accessibility 100 on 3 pages |
+| TC-15 | **Pass** | Skip link first, logical order, visible focus on the Contact page |
+| TC-16 | Not run | No screen-reader test was done |
+| TC-17 | **Partly** | Chrome and Edge pass with 0 console errors; Firefox, Android and iOS not run |
+| TC-18 | **Pass** | `http://` ends on `https://`; CSP, nosniff, Referrer-Policy, X-Frame-Options present; `config.php` not readable |
+| TC-19 | **Pass** | `config.php` is not tracked; only placeholders in the repository |
+| TC-20 | **Pass** | Kazakh letters render in the screenshots |
+| TC-21 | **Pass** | Lighthouse Performance 99, 100 and 100; pages weigh 97–392 KB |
+| TC-22 | **Pass** | html-validate: 0 errors |
+| TC-23 | **Pass** | One string changed in `ru.json`: only `dist/ru/projects/index.html` changed |
+| TC-24 | Not run | User test planned (section 4) |
+
 ## 2. Requirements traceability matrix
 
 | Acceptance criterion | Requirements | Test(s) | Result | Evidence |
 |---|---|---|---|---|
-| AC-01 | FR-01 | TC-01, TC-06 | Not run | |
-| AC-02 | FR-03, FR-04 | TC-01, TC-05, TC-24 | Not run | |
-| AC-03 | FR-02, NFR-09 | TC-02, TC-03 | Not run | |
-| AC-04 | FR-02, FR-11 | TC-06, TC-07 | Not run | |
-| AC-05 | NFR-01 | TC-06, TC-07, TC-17 | Not run | |
-| AC-06 | FR-06 | TC-01, TC-08, TC-14 | Not run | |
-| AC-07 | FR-08 | TC-09, TC-16 | Not run | |
-| AC-08 | FR-08, FR-13, NFR-05, NFR-10 | TC-10, TC-11, TC-12 | Not run | |
-| AC-09 | NFR-03 | TC-15 | Not run | |
-| AC-10 | NFR-03, FR-11 | TC-03, TC-14, TC-16 | Not run | |
-| AC-11 | FR-09 | TC-05, TC-24 | Not run | |
-| AC-12 | FR-10 | TC-13 | Not run | |
-| AC-13 | NFR-07 | TC-23 | Not run | |
-| (NFR-04 Privacy) | NFR-04 | TC-18 (no third-party requests in the Network tab), TC-19 | Not run | |
-| (NFR-06 Performance) | NFR-06 | TC-21 | Not run | |
-| (NFR-08 Compatibility) | NFR-08 | TC-17 | Not run | |
-| (Encoding) | NFR-09 | TC-20 | Not run | |
+| AC-01 | FR-01 | TC-01, TC-06 | Pass | Section 1a |
+| AC-02 | FR-03, FR-04 | TC-01, TC-05, TC-24 | Pass; user test open | Section 1a |
+| AC-03 | FR-02, NFR-09 | TC-02, TC-03 | Pass | Section 1a |
+| AC-04 | FR-02, FR-11 | TC-06, TC-07 | Pass | Section 1a |
+| AC-05 | NFR-01 | TC-06, TC-07, TC-17 | Pass in Chrome and Edge | Section 1a |
+| AC-06 | FR-06 | TC-01, TC-08, TC-14 | Pass | Section 1a |
+| AC-07 | FR-08 | TC-09, TC-16 | Pass; screen reader not run | Section 1a |
+| AC-08 | FR-08, FR-13, NFR-05, NFR-10 | TC-10, TC-11, TC-12 | Partly: storage not passed yet | Section 1a |
+| AC-09 | NFR-03 | TC-15 | Pass | Section 1a |
+| AC-10 | NFR-03, FR-11 | TC-03, TC-14, TC-16 | Pass; screen reader not run | Section 1a |
+| AC-11 | FR-09 | TC-05, TC-24 | Pass; user test open | Section 1a |
+| AC-12 | FR-10 | TC-13 | Pass | Section 1a |
+| AC-13 | NFR-07 | TC-23 | Pass | Section 1a |
+| (NFR-04 Privacy) | NFR-04 | TC-18 (no third-party requests in the Network tab), TC-19 | Pass | Section 1a |
+| (NFR-06 Performance) | NFR-06 | TC-21 | Pass | Section 1a |
+| (NFR-08 Compatibility) | NFR-08 | TC-17 | Partly: Chrome, Edge | Section 1a |
+| (Encoding) | NFR-09 | TC-20 | Pass | Section 1a |
 
 ## 3. Defect log
 
 | ID | Found by (test or person) | Description | Severity | Fix (commit) | Re-test |
 |---|---|---|---|---|---|
-| | | | | | |
+| D-01 | TC-11 | Valid messages get a 500 error: `config.php` was missing on the server | High | Template uploaded; the password is entered by hand | Open |
+| D-02 | TC-12 | After a validation error the first click on "Send" was lost, because the error text disappeared and moved the button | High | Errors are re-checked while typing | Pass |
+| D-03 | Perplexity (E-05), checked in the browser | Privacy text said "no cookies", but the hosting sets `__test` | Medium | Text corrected in 3 languages | Pass |
+| D-04 | ChatGPT (SEC-01) | My patronymic was in the public repository | High | Removed from files and Git history | Pass |
+| D-05 | ChatGPT (REL-01) | `check:release` passed without a build | Medium | Now an error | Pass (exit code 1) |
 
 ## 4. User test record (TC-24)
 
@@ -88,4 +121,4 @@ Browsers: Chrome, Firefox and Edge (latest) on Windows; Chrome on Android; Safar
 | Secret handling | `config.php` git-ignored and blocked by `.htaccess`; no secrets in the report or AI prompts | TC-19 |
 | Authentication | Not implemented on purpose (DD-05); nothing private is published | Design review |
 | Graceful failure | Generic JSON error codes; translated messages; alternative contact link; custom 404 | TC-12, TC-13 |
-| Backup of source files | Git repository pushed to GitHub; release tag `v1.0.0`; zip of `dist/` kept with the submission | Release checklist (T8) |
+| Backup of source files | Git repository pushed to GitHub; release tag `v1.0.0`; zip of `dist/` kept with the submission. Messages in MySQL can be exported in phpMyAdmin | Release checklist (T8) |

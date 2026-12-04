@@ -1,21 +1,20 @@
 # T8. Deployment and launch
 
-Version 1.0 (plan), 2026-12-02.
+Version 1.1, 2026-12-04.
 
-## 1. Hosting constraints (to confirm with sources)
+## 1. Hosting constraints 
 
-Fill in the "Verified" column from the Perplexity answer (`ai-evidence/02_perplexity_hosting.md`) and from
-the sources you opened yourself.
+Sources: Perplexity (E-05) and checks on the live site.
 
 | Topic | What I expect | Affects | Verified (source) |
 |---|---|---|---|
-| Runtime | Apache + PHP 8.x, no Node.js | Build locally, upload `dist/` (DD-01) | |
-| Database | MySQL available, only from scripts on the same account | `contact.php` (DD-03) | |
-| Outgoing mail | `mail()` not available on the free plan | No email notifications (exclusion X5) | |
-| HTTPS | Free SSL for the free subdomain, possibly issued from the control panel | NFR-05, TC-18 | |
-| `.htaccess` | Rewrite, ErrorDocument and Header directives supported | HTTPS redirect, 404, security headers | |
-| Anti-bot JS challenge | Non-browser clients (curl, link checkers) may receive a challenge page | Deployed tests run in a real browser (R1) | |
-| Limits | Daily hits, inode and file-size limits; deactivation rules | Keep `dist/` small; log in regularly | |
+| Runtime | Apache + PHP 8.x, no Node.js | Build locally, upload `dist/` (DD-01) | PHP 8.4.28 on the live server |
+| Database | MySQL available, only from scripts on the same account | `contact.php` (DD-03) | Panel provides MySQL; remote access is not allowed (E-05) |
+| Outgoing mail | `mail()` not available on the free plan | No email notifications (exclusion X5) | Not available (E-05) |
+| HTTPS | Free SSL for the free subdomain, possibly issued from the control panel | NFR-05, TC-18 | Works on the live site |
+| `.htaccess` | Rewrite, ErrorDocument and Header directives supported | HTTPS redirect, 404, security headers | Redirect, 404 and headers work on the live site |
+| Anti-bot JS challenge | Non-browser clients (curl, link checkers) may receive a challenge page | Deployed tests run in a real browser (R1) | `__test` cookie seen in the browser |
+| Limits | Daily hits, inode and file-size limits; deactivation rules | Keep `dist/` small; log in regularly | 50,000 hits a day (E-05, not tested) |
 
 ## 2. One-time setup (done by me in the browser)
 
@@ -32,8 +31,8 @@ the sources you opened yourself.
    directly on the server, so the real password never touches the repository or an AI tool.
 
 **Setup status (2026-12-02):** hosting account and subdomain `24b031905.freedev.app` created (document
-root `htdocs`; the first attempt failed with "A DNS error occurred", the retry worked); SSL, MySQL database,
-table and server-side `config.php` done by me. The repository is public at
+root `htdocs`; the first attempt failed with "A DNS error occurred", the retry worked); HTTPS works, the MySQL database
+exists; `config.php` was missing and is being set up (defect D-01). The repository is public at
 https://github.com/lno-Mier/mierco-site (commit author email replaced with the GitHub noreply address
 before the first push, so no personal email is published).
 
@@ -57,14 +56,15 @@ before the first push, so no personal email is published).
 
 | Version | Date | Commit | Public URL | Notes / hosting limitations observed |
 |---|---|---|---|---|
-| v0.1.0 (prototype, CP-03) | | | | |
-| v1.0.0 (final) | | | | |
+| v0.1.0 (prototype) | 2026-12-02 | `82add35` | https://24b031905.freedev.app | First deployment |
+| v1.0.0 (final) | 2026-12-04 | tag `v1.0.0` | https://24b031905.freedev.app | Hosting adds a browser check and the `__test` cookie |
 
 ## 5. Launch evidence checklist
 
-- [ ] Public HTTPS URL opens; the certificate is valid (screenshot of the padlock).
-- [ ] Screenshots: Home in kk, ru and en (desktop); Projects and Contact on a phone; the 404 page.
-- [ ] Every language, every navigation path, every asset and the form checked on the deployed site (TC-01…TC-21).
-- [ ] Final commit ID and tag recorded; `dist` zip archived.
-- [ ] `submission/04_Demo.txt` filled in.
-- [ ] Reflection (400–600 words) written: `docs/07_reflection.md`.
+- [x] The public HTTPS URL opens; the certificate is valid (ZeroSSL, TLS 1.3, until 2027-02-02).
+- [x] Screenshots: Home in kk, ru and en (desktop); Projects and Contact on a phone; the 404 page.
+- [x] Every language, page and menu path checked on the deployed site (`docs/05_testing.md`, section 1a).
+- [ ] A valid form message is stored (TC-11): waits for the database password in `config.php` (D-01).
+- [x] Final commit tagged `v1.0.0`; the release zip is archived on my PC.
+- [x] `submission/04_Demo.txt` filled in.
+- [ ] Reflection rewritten in my own words (`docs/07_reflection.md` is a draft).

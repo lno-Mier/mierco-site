@@ -22,3 +22,12 @@ desktop.ini
 
 # local tool settings
 .claude/
+submission/build/extract_evidence.py
+
+# submission files with my student ID: sent to the teacher, not published
+submission/*.pdf
+submission/*.pptx
+submission/04_Demo.txt
+
+# full AI conversations: submitted in 03_AI_Evidence.pdf, not published
+ai-evidence/full/
