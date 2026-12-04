@@ -78,9 +78,10 @@
       }
     }
 
-    // After the first error, re-check a field when the user leaves it.
+    // After the first error, re-check a field while typing. Not on blur: pressing "Send" would blur the field,
+    // hide its error and move the button away from the pointer before the click is complete (D-02).
     names.forEach(function (name) {
-      fields[name].addEventListener('blur', function () {
+      fields[name].addEventListener('input', function () {
         if (fields[name].hasAttribute('aria-invalid')) setError(fields[name], check(name));
       });
     });
